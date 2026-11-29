@@ -557,6 +557,30 @@
         }
       }
     ],
+    "breakdownCostDetailsInfrastructure": [
+      {
+        "type": 0,
+        "value": "Infrastructure"
+      }
+    ],
+    "breakdownCostDetailsPercentColumn": [
+      {
+        "type": 0,
+        "value": "% of cost"
+      }
+    ],
+    "breakdownCostDetailsProjectCost": [
+      {
+        "type": 0,
+        "value": "Project cost"
+      }
+    ],
+    "breakdownCostDetailsTitle": [
+      {
+        "type": 0,
+        "value": "Cost details"
+      }
+    ],
     "breakdownCostOverviewTitle": [
       {
         "type": 0,
@@ -16937,6 +16961,12 @@
       {
         "type": 0,
         "value": "Not available"
+      }
+    ],
+    "notAvailableDesc": [
+      {
+        "type": 0,
+        "value": "Try refreshing the page. If the problem persists, contact your organization administrator or visit our status page for known outages."
       }
     ],
     "ocp": [

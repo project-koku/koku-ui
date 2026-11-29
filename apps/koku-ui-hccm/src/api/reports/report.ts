@@ -167,6 +167,7 @@ export type Report = PagedResponse<ReportData, ReportMeta>;
 
 export const enum ReportType {
   cost = 'cost',
+  costBreakdown = 'costBreakdown',
   cpu = 'cpu',
   database = 'database',
   ec2Compute = 'ec2Compute',
