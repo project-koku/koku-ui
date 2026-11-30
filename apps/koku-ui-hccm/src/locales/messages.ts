@@ -3520,6 +3520,7 @@ export default defineMessages({
       '{value, select, ' +
       'cpu {CPU} ' +
       'cluster {Cluster} ' +
+      'gpu {GPU} ' +
       'memory {Memory} ' +
       'project {Project} ' +
       'node {Node} ' +
