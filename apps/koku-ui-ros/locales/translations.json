@@ -20,7 +20,7 @@
   "dataTableAriaLabel": "Details table",
   "detailsColumnManagementTitle": "Manage columns",
   "detailsEmptyState": "Processing data to generate a list of all services that sums to a total cost...",
-  "docsOptimizations": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/html/getting_started_with_resource_optimization_for_openshift/optimizations-ros",
+  "doc_optimizations": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/html/getting_started_with_resource_optimization_for_openshift/optimizations-ros",
   "emptyFilterStateSubtitle": "Sorry, no data with the given filter was found.",
   "emptyFilterStateTitle": "No match found",
   "errorStateNotAuthorizedDesc": "Contact the cost management administrator to provide access to this application",

@@ -88,7 +88,7 @@ const GeneralInfo: React.FC<GeneralInfoProps> = ({
         </Title>
         <a
           href={intl.formatMessage(
-            sourceType === ProviderType.ocp ? messages.docsCostModelsOcp : messages.docsCostModels
+            sourceType === ProviderType.ocp ? messages.doc_costModelsOcp : messages.doc_costModels
           )}
           rel="noreferrer"
           target="_blank"

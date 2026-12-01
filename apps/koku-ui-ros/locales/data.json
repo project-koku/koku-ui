@@ -364,7 +364,7 @@
         "value": "Processing data to generate a list of all services that sums to a total cost..."
       }
     ],
-    "docsOptimizations": [
+    "doc_optimizations": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/html/getting_started_with_resource_optimization_for_openshift/optimizations-ros"
@@ -2992,10 +2992,10 @@
         "value": "FR Processing data to generate a list of all services that sums to a total cost..."
       }
     ],
-    "docsOptimizations": [
+    "doc_optimizations": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/html/getting_started_with_resource_optimization_for_openshift/optimizations-ros"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/html/getting_started_with_resource_optimization_for_openshift/optimizations-ros"
       }
     ],
     "emptyFilterStateSubtitle": [
@@ -3671,7 +3671,7 @@
     "kokuAppUrl": [
       {
         "type": 0,
-        "value": "FR https://github.com/project-koku/koku-ui/tree/main/apps/koku-ui-ros"
+        "value": "https://github.com/project-koku/koku-ui/tree/main/apps/koku-ui-ros"
       }
     ],
     "learnMore": [

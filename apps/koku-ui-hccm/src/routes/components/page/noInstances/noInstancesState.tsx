@@ -58,7 +58,7 @@ class NoInstancesStateBase extends React.Component<NoInstancesStateProps, any> {
           <div style={styles.moreInfo}>
             {intl.formatMessage(messages.noInstancesMoreInfo, {
               seeDocumentation: (
-                <a href={intl.formatMessage(messages.docsTagMapping)} rel="noreferrer" target="_blank">
+                <a href={intl.formatMessage(messages.doc_tagMapping)} rel="noreferrer" target="_blank">
                   {intl.formatMessage(messages.seeDocumentation)}
                 </a>
               ),

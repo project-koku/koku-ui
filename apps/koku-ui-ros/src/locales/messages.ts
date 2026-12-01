@@ -1,6 +1,8 @@
 import { defineMessages } from 'react-intl';
 
-export default defineMessages({
+import docMessages from './docMessages';
+
+const messages = defineMessages({
   actualUsage: {
     defaultMessage: 'Actual usage ({dateRange})',
     description: 'Actual usage (Jan 1-31)',
@@ -114,12 +116,6 @@ export default defineMessages({
     defaultMessage: 'Processing data to generate a list of all services that sums to a total cost...',
     description: 'Processing data to generate a list of all services that sums to a total cost...',
     id: 'detailsEmptyState',
-  },
-  docsOptimizations: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/html/getting_started_with_resource_optimization_for_openshift/optimizations-ros',
-    description: 'Resource optimization for OpenShift optimization reports',
-    id: 'docsOptimizations',
   },
   emptyFilterStateSubtitle: {
     defaultMessage: 'Sorry, no data with the given filter was found.',
@@ -765,3 +761,8 @@ export default defineMessages({
     id: 'welcomeTitle',
   },
 });
+
+export default {
+  ...messages,
+  ...docMessages,
+};

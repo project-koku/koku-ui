@@ -44,7 +44,7 @@ const Distribution: React.FC<DistributionProps> = ({
         <Title headingLevel="h2" size={TitleSizes.xl} style={styles.titleWithLearnMore}>
           {intl.formatMessage(messages.costDistribution)}
         </Title>
-        <a href={intl.formatMessage(messages.docsCostModelsDistribution)} rel="noreferrer" target="_blank">
+        <a href={intl.formatMessage(messages.doc_costModelsDistribution)} rel="noreferrer" target="_blank">
           {intl.formatMessage(messages.learnMore)}
         </a>
       </StackItem>

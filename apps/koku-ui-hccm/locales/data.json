@@ -9453,139 +9453,139 @@
         }
       }
     ],
-    "docsAccomplish": [
+    "doc_accomplish": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-whatis"
       }
     ],
-    "docsCostCategory": [
+    "doc_costCategory": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_categories"
       }
     ],
-    "docsCostManagement": [
+    "doc_costManagement": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-manage_resources_and_costs"
       }
     ],
-    "docsCostModelTerminology": [
+    "doc_costModelTerminology": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-cost_management_workflow"
       }
     ],
-    "docsCostModels": [
+    "doc_costModels": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up"
       }
     ],
-    "docsCostModelsDistribution": [
+    "doc_costModelsDistribution": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-understanding_cost_distribution"
       }
     ],
-    "docsCostModelsGpu": [
+    "doc_costModelsGpu": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrating_os"
       }
     ],
-    "docsCostModelsMarkup": [
+    "doc_costModelsMarkup": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up"
       }
     ],
-    "docsCostModelsOcp": [
+    "doc_costModelsOcp": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up#creating-an-ocp-cost-model"
       }
     ],
-    "docsIntegrations": [
+    "doc_integrations": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_your_data_with_cost_management"
       }
     ],
-    "docsIntegrationsAws": [
+    "doc_integrationsAws": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_amazon_web_services_data_with_cost_management"
       }
     ],
-    "docsIntegrationsAzure": [
+    "doc_integrationsAzure": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-azure_integration"
       }
     ],
-    "docsIntegrationsGcp": [
+    "doc_integrationsGcp": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_google_cloud_data_with_cost_management"
       }
     ],
-    "docsKokuMetricsOperator": [
+    "doc_kokuMetricsOperator": [
       {
         "type": 0,
         "value": "https://github.com/project-koku/koku-metrics-operator"
       }
     ],
-    "docsMetricsOperator": [
+    "doc_metricsOperator": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-install_cost_operator"
       }
     ],
-    "docsOcpCli": [
+    "doc_ocpCli": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-cost_operator_cli_install"
       }
     ],
-    "docsPlatformProjects": [
+    "doc_platformProjects": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-adding_openshift_projects"
       }
     ],
-    "docsPriceList": [
+    "doc_priceList": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-calculate_resource_usage_costs_with_price_lists"
       }
     ],
-    "docsReleases": [
+    "doc_releases": [
       {
         "type": 0,
         "value": "https://github.com/project-koku/koku/releases"
       }
     ],
-    "docsTagMapping": [
+    "doc_tagMapping": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-con_allocate_costs_to_business_units"
       }
     ],
-    "docsTags": [
+    "doc_tags": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-planning_tagging_strategy"
       }
     ],
-    "docsTroubleshooting": [
+    "doc_troubleshooting": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-verifying_cost_operator"
       }
     ],
-    "docsUsingCostModels": [
+    "doc_usingCostModels": [
       {
         "type": 0,
         "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-analyze_your_usage"
@@ -29503,142 +29503,142 @@
         }
       }
     ],
-    "docsAccomplish": [
+    "doc_accomplish": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-whatis"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-whatis"
       }
     ],
-    "docsCostCategory": [
+    "doc_costCategory": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_categories"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_categories"
       }
     ],
-    "docsCostManagement": [
+    "doc_costManagement": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-manage_resources_and_costs"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-manage_resources_and_costs"
       }
     ],
-    "docsCostModelTerminology": [
+    "doc_costModelTerminology": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-cost_management_workflow"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-cost_management_workflow"
       }
     ],
-    "docsCostModels": [
+    "doc_costModels": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up"
       }
     ],
-    "docsCostModelsDistribution": [
+    "doc_costModelsDistribution": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-understanding_cost_distribution"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-understanding_cost_distribution"
       }
     ],
-    "docsCostModelsGpu": [
+    "doc_costModelsGpu": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrating_os"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrating_os"
       }
     ],
-    "docsCostModelsMarkup": [
+    "doc_costModelsMarkup": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up"
       }
     ],
-    "docsCostModelsOcp": [
+    "doc_costModelsOcp": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up#creating-an-ocp-cost-model"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up#creating-an-ocp-cost-model"
       }
     ],
-    "docsIntegrations": [
+    "doc_integrations": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_your_data_with_cost_management"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_your_data_with_cost_management"
       }
     ],
-    "docsIntegrationsAws": [
+    "doc_integrationsAws": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_amazon_web_services_data_with_cost_management"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_amazon_web_services_data_with_cost_management"
       }
     ],
-    "docsIntegrationsAzure": [
+    "doc_integrationsAzure": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-azure_integration"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-azure_integration"
       }
     ],
-    "docsIntegrationsGcp": [
+    "doc_integrationsGcp": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_google_cloud_data_with_cost_management"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_google_cloud_data_with_cost_management"
       }
     ],
-    "docsKokuMetricsOperator": [
+    "doc_kokuMetricsOperator": [
       {
         "type": 0,
-        "value": "FR https://github.com/project-koku/koku-metrics-operator"
+        "value": "https://github.com/project-koku/koku-metrics-operator"
       }
     ],
-    "docsMetricsOperator": [
+    "doc_metricsOperator": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-install_cost_operator"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-install_cost_operator"
       }
     ],
-    "docsOcpCli": [
+    "doc_ocpCli": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-cost_operator_cli_install"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-cost_operator_cli_install"
       }
     ],
-    "docsPlatformProjects": [
+    "doc_platformProjects": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-adding_openshift_projects"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-adding_openshift_projects"
       }
     ],
-    "docsPriceList": [
+    "doc_priceList": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-calculate_resource_usage_costs_with_price_lists"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-calculate_resource_usage_costs_with_price_lists"
       }
     ],
-    "docsReleases": [
+    "doc_releases": [
       {
         "type": 0,
-        "value": "FR https://github.com/project-koku/koku/releases"
+        "value": "https://github.com/project-koku/koku/releases"
       }
     ],
-    "docsTagMapping": [
+    "doc_tagMapping": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-con_allocate_costs_to_business_units"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-con_allocate_costs_to_business_units"
       }
     ],
-    "docsTags": [
+    "doc_tags": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-planning_tagging_strategy"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-planning_tagging_strategy"
       }
     ],
-    "docsTroubleshooting": [
+    "doc_troubleshooting": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-verifying_cost_operator"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-verifying_cost_operator"
       }
     ],
-    "docsUsingCostModels": [
+    "doc_usingCostModels": [
       {
         "type": 0,
-        "value": "FR https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-analyze_your_usage"
+        "value": "https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-analyze_your_usage"
       }
     ],
     "documentation": [
@@ -38162,7 +38162,7 @@
     "redHatStatusUrl": [
       {
         "type": 0,
-        "value": "FR https://status.redhat.com"
+        "value": "https://status.redhat.com"
       }
     ],
     "releaseNotes": [

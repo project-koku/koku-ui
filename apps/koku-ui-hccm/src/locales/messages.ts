@@ -1,6 +1,8 @@
 import { defineMessages } from 'react-intl';
 
-export default defineMessages({
+import docMessages from './docMessages';
+
+const messages = defineMessages({
   actionsColumn: {
     defaultMessage: 'Actions column',
     description: 'Actions column',
@@ -2258,141 +2260,6 @@ export default defineMessages({
       'other {}}',
     description: 'Distribution type description',
     id: 'distributionTypeDesc',
-  },
-  docsAccomplish: {
-    defaultMessage: 'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-whatis',
-    description: 'What can you accomplish with cost management?',
-    id: 'docsAccomplish',
-  },
-  docsCostCategory: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_categories',
-    description: 'Configuring Amazon Web Services cost categories in cost management',
-    id: 'docsCostCategory',
-  },
-  docsCostManagement: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-manage_resources_and_costs',
-    description: 'Introduction to cost management',
-    id: 'docsCostManagement',
-  },
-  docsCostModelTerminology: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-cost_management_workflow',
-    description: 'Cost model terminology',
-    id: 'docsCostModelTerminology',
-  },
-  docsCostModels: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up',
-    description: 'Setting up a cost model',
-    id: 'docsCostModels',
-  },
-  docsCostModelsDistribution: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-understanding_cost_distribution',
-    description: 'Distributing costs',
-    id: 'docsCostModelsDistribution',
-  },
-  docsCostModelsGpu: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrating_os',
-    description: 'Read more about GPUs by reviewing our documentation',
-    id: 'docsCostModelsGpu',
-  },
-  docsCostModelsMarkup: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up',
-    description: 'Applying a markup or discount to cloud integrations',
-    id: 'docsCostModelsMarkup',
-  },
-  docsCostModelsOcp: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up#creating-an-ocp-cost-model',
-    description: 'Creating a cost model for an OpenShift Container Platform cluster',
-    id: 'docsCostModelsOcp',
-  },
-  docsIntegrations: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_your_data_with_cost_management',
-    description: 'Setting up integrations',
-    id: 'docsIntegrations',
-  },
-  docsIntegrationsAws: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_amazon_web_services_data_with_cost_management',
-    description: 'Integrating Amazon Web Services (AWS) data into cost management',
-    id: 'docsIntegrationsAws',
-  },
-  docsIntegrationsAzure: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-azure_integration',
-    description: 'Integrating Microsoft Azure data into cost management',
-    id: 'docsIntegrationsAzure',
-  },
-  docsIntegrationsGcp: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_google_cloud_data_with_cost_management',
-    description: 'Integrating Google Cloud data into cost management',
-    id: 'docsIntegrationsGcp',
-  },
-  docsKokuMetricsOperator: {
-    defaultMessage: 'https://github.com/project-koku/koku-metrics-operator',
-    description: 'Koku Metrics Operator',
-    id: 'docsKokuMetricsOperator',
-  },
-  docsMetricsOperator: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-install_cost_operator',
-    description: 'Installing the cost operator by using OperatorHub',
-    id: 'docsMetricsOperator',
-  },
-  docsOcpCli: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-cost_operator_cli_install',
-    description: 'Optional: Installing the cost management operator by using the CLI',
-    id: 'docsOcpCli',
-  },
-  docsPlatformProjects: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-adding_openshift_projects',
-    description: 'Adding OpenShift projects',
-    id: 'docsPlatformProjects',
-  },
-  docsPriceList: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-calculate_resource_usage_costs_with_price_lists',
-    description: 'Adding a price list',
-    id: 'docsPriceList',
-  },
-  docsReleases: {
-    defaultMessage: 'https://github.com/project-koku/koku/releases',
-    description: 'Releases',
-    id: 'docsReleases',
-  },
-  docsTagMapping: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-con_allocate_costs_to_business_units',
-    description: 'Managing cost data using tagging',
-    id: 'docsTagMapping',
-  },
-  docsTags: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-planning_tagging_strategy',
-    description: 'Configuring tags and labels in cost management',
-    id: 'docsTags',
-  },
-  docsTroubleshooting: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-verifying_cost_operator',
-    description: 'Troubleshooting issues with your Cost Management Operator',
-    id: 'docsTroubleshooting',
-  },
-  docsUsingCostModels: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-analyze_your_usage',
-    description: 'Using cost models',
-    id: 'docsUsingCostModels',
   },
   documentation: {
     defaultMessage: 'Documentation',
@@ -5372,3 +5239,8 @@ export default defineMessages({
     id: 'yes',
   },
 });
+
+export default {
+  ...messages,
+  ...docMessages,
+};

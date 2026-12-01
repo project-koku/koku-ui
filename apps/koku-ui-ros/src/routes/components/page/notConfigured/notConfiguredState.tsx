@@ -55,7 +55,7 @@ const NotConfiguredState: React.FC<NotConfiguredStateProps> = () => {
       <EmptyStateBody>
         {intl.formatMessage(messages.notConfiguredChanges, {
           learnMore: (
-            <a href={intl.formatMessage(messages.docsOptimizations)} rel="noreferrer" target="_blank">
+            <a href={intl.formatMessage(messages.doc_optimizations)} rel="noreferrer" target="_blank">
               {intl.formatMessage(messages.learnMore)}
             </a>
           ),

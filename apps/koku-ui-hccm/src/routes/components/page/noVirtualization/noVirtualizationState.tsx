@@ -26,7 +26,7 @@ class NoVirtualizationStateBase extends React.Component<NoVirtualizationStatePro
       >
         <EmptyStateBody>{intl.formatMessage(messages.noVirtualizationStateDesc)}</EmptyStateBody>
         <EmptyStateFooter>
-          <a href={intl.formatMessage(messages.docsCostManagement)} rel="noreferrer" target="_blank">
+          <a href={intl.formatMessage(messages.doc_costManagement)} rel="noreferrer" target="_blank">
             {intl.formatMessage(messages.learnMore)}
           </a>
         </EmptyStateFooter>

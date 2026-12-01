@@ -224,7 +224,7 @@ const PlatformProjects: React.FC<PlatformProjectsProps> = ({ canWrite }) => {
       <CardBody>
         {intl.formatMessage(messages.platformProjectsDesc, {
           learnMore: (
-            <a href={intl.formatMessage(messages.docsPlatformProjects)} rel="noreferrer" target="_blank">
+            <a href={intl.formatMessage(messages.doc_platformProjects)} rel="noreferrer" target="_blank">
               {intl.formatMessage(messages.learnMore)}
             </a>
           ),
