@@ -3,6 +3,7 @@ import { Interval, OptimizationType } from 'utils/commonTypes';
 import {
   filterDuplicateNotifications,
   filterNotifications,
+  getNotificationMessage,
   getNotifications,
   getRecommendationEngineNotifications,
   hasNotifications,
@@ -12,6 +13,27 @@ import {
 import { data } from '../routes/optimizations/optimizationsBreakdown/data';
 
 const recommendations = data.data[0].recommendations;
+
+const mockIntl = {
+  formatMessage: (descriptor: { defaultMessage?: string; id?: string }) =>
+    descriptor?.defaultMessage ?? descriptor?.id ?? '',
+} as any;
+
+describe('getNotificationMessage', () => {
+  test('returns localized defaultMessage for a known code', () => {
+    expect(getNotificationMessage(mockIntl, { code: 323004, message: 'API English' })).toBe(
+      'Workload is optimised wrt CPU REQUESTS, no changes needed'
+    );
+  });
+
+  test('falls back to API message for an unknown code', () => {
+    expect(getNotificationMessage(mockIntl, { code: 999999, message: 'API English' })).toBe('API English');
+  });
+
+  test('returns empty string when message and code mapping are missing', () => {
+    expect(getNotificationMessage(mockIntl, { code: 999999 })).toBe('');
+  });
+});
 
 describe('filterNotifications', () => {
   test('filters optimized notification codes', () => {

@@ -1,5 +1,20 @@
 import type { Notification, RecommendationEngine, Recommendations } from 'api/ros/recommendations';
+import notificationMessages from 'locales/notificationMessages';
+import type { IntlShape } from 'react-intl';
 import { Interval, OptimizationType } from 'utils/commonTypes';
+
+/** Localizes a ROS/Kruize notification by code; falls back to the API message when unknown. */
+export const getNotificationMessage = (intl: IntlShape, notification: Notification): string => {
+  if (notification?.code == null) {
+    return notification?.message ?? '';
+  }
+  const key = `notification_${notification.code}` as keyof typeof notificationMessages;
+  const descriptor = notificationMessages[key];
+  if (descriptor) {
+    return intl.formatMessage(descriptor);
+  }
+  return notification.message ?? '';
+};
 
 // Filter notifications (e.g., optimized notices) that should not be associated with a warning icon
 //

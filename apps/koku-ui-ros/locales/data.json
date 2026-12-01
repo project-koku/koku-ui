@@ -1190,6 +1190,288 @@
         "value": "Optimizations may not be configured"
       }
     ],
+    "notification_111000": [
+      {
+        "type": 0,
+        "value": "Recommendations Are Available"
+      }
+    ],
+    "notification_111101": [
+      {
+        "type": 0,
+        "value": "Short Term Recommendations Available"
+      }
+    ],
+    "notification_111102": [
+      {
+        "type": 0,
+        "value": "Medium Term Recommendations Available"
+      }
+    ],
+    "notification_111103": [
+      {
+        "type": 0,
+        "value": "Long Term Recommendations Available"
+      }
+    ],
+    "notification_112101": [
+      {
+        "type": 0,
+        "value": "Cost Recommendations Available"
+      }
+    ],
+    "notification_112102": [
+      {
+        "type": 0,
+        "value": "Performance Recommendations Available"
+      }
+    ],
+    "notification_112103": [
+      {
+        "type": 0,
+        "value": "Custom Model Recommendations Available"
+      }
+    ],
+    "notification_112104": [
+      {
+        "type": 0,
+        "value": "Runtimes Recommendations Available"
+      }
+    ],
+    "notification_120001": [
+      {
+        "type": 0,
+        "value": "There is not enough data available to generate a recommendation."
+      }
+    ],
+    "notification_128001": [
+      {
+        "type": 0,
+        "value": "Accelerator Recommendations are available"
+      }
+    ],
+    "notification_221001": [
+      {
+        "type": 0,
+        "value": "Number of pods cannot be zero"
+      }
+    ],
+    "notification_221002": [
+      {
+        "type": 0,
+        "value": "Number of pods cannot be negative"
+      }
+    ],
+    "notification_221003": [
+      {
+        "type": 0,
+        "value": "Duration hours cannot be zero"
+      }
+    ],
+    "notification_221004": [
+      {
+        "type": 0,
+        "value": "Duration hours cannot be negative"
+      }
+    ],
+    "notification_221005": [
+      {
+        "type": 0,
+        "value": "Not enough data available to determine Pod Count"
+      }
+    ],
+    "notification_223001": [
+      {
+        "type": 0,
+        "value": "Amount field is missing in the CPU Section"
+      }
+    ],
+    "notification_223002": [
+      {
+        "type": 0,
+        "value": "Invalid Amount in CPU Section"
+      }
+    ],
+    "notification_223003": [
+      {
+        "type": 0,
+        "value": "Format field is missing in CPU Section"
+      }
+    ],
+    "notification_223004": [
+      {
+        "type": 0,
+        "value": "Invalid Format in CPU Section"
+      }
+    ],
+    "notification_224001": [
+      {
+        "type": 0,
+        "value": "Amount field is missing in the Memory Section"
+      }
+    ],
+    "notification_224002": [
+      {
+        "type": 0,
+        "value": "Invalid Amount in Memory Section"
+      }
+    ],
+    "notification_224003": [
+      {
+        "type": 0,
+        "value": "Format field is missing in Memory Section"
+      }
+    ],
+    "notification_224004": [
+      {
+        "type": 0,
+        "value": "Invalid Format in Memory Section"
+      }
+    ],
+    "notification_321001": [
+      {
+        "type": 0,
+        "value": "Pod count is derived from CPU usage metric data"
+      }
+    ],
+    "notification_321002": [
+      {
+        "type": 0,
+        "value": "Pod count is derived from Memory usage metric data"
+      }
+    ],
+    "notification_323001": [
+      {
+        "type": 0,
+        "value": "CPU Usage is less than a millicore, No CPU Recommendations can be generated"
+      }
+    ],
+    "notification_323002": [
+      {
+        "type": 0,
+        "value": "CPU usage is zero, No CPU Recommendations can be generated"
+      }
+    ],
+    "notification_323003": [
+      {
+        "type": 0,
+        "value": "CPU metrics are not available, No CPU Recommendations can be generated"
+      }
+    ],
+    "notification_323004": [
+      {
+        "type": 0,
+        "value": "Workload is optimised wrt CPU REQUESTS, no changes needed"
+      }
+    ],
+    "notification_323005": [
+      {
+        "type": 0,
+        "value": "Workload is optimised wrt CPU LIMITS, no changes needed"
+      }
+    ],
+    "notification_323006": [
+      {
+        "type": 0,
+        "value": "Workload is under-provisioned wrt CPU REQUESTS"
+      }
+    ],
+    "notification_323007": [
+      {
+        "type": 0,
+        "value": "Workload is over-provisioned wrt CPU REQUESTS"
+      }
+    ],
+    "notification_323008": [
+      {
+        "type": 0,
+        "value": "Workload is under-provisioned wrt CPU LIMITS"
+      }
+    ],
+    "notification_323009": [
+      {
+        "type": 0,
+        "value": "Workload is over-provisioned wrt CPU LIMITS"
+      }
+    ],
+    "notification_324001": [
+      {
+        "type": 0,
+        "value": "Memory usage is zero, No Memory Recommendations can be generated"
+      }
+    ],
+    "notification_324002": [
+      {
+        "type": 0,
+        "value": "Memory metrics are not available, No Memory Recommendations can be generated"
+      }
+    ],
+    "notification_324003": [
+      {
+        "type": 0,
+        "value": "Workload is optimised wrt MEMORY REQUESTS, no changes needed"
+      }
+    ],
+    "notification_324004": [
+      {
+        "type": 0,
+        "value": "Workload is optimised wrt MEMORY LIMITS, no changes needed"
+      }
+    ],
+    "notification_324005": [
+      {
+        "type": 0,
+        "value": "Workload is under-provisioned wrt MEMORY REQUESTS"
+      }
+    ],
+    "notification_324006": [
+      {
+        "type": 0,
+        "value": "Workload is over-provisioned wrt MEMORY REQUESTS"
+      }
+    ],
+    "notification_324007": [
+      {
+        "type": 0,
+        "value": "Workload is under-provisioned wrt MEMORY LIMITS"
+      }
+    ],
+    "notification_324008": [
+      {
+        "type": 0,
+        "value": "Workload is over-provisioned wrt MEMORY LIMITS"
+      }
+    ],
+    "notification_328001": [
+      {
+        "type": 0,
+        "value": "Accelerator is not supported by kruize"
+      }
+    ],
+    "notification_423001": [
+      {
+        "type": 0,
+        "value": "CPU Limit Not Set"
+      }
+    ],
+    "notification_523001": [
+      {
+        "type": 0,
+        "value": "CPU Request Not Set"
+      }
+    ],
+    "notification_524001": [
+      {
+        "type": 0,
+        "value": "Memory Request Not Set"
+      }
+    ],
+    "notification_524002": [
+      {
+        "type": 0,
+        "value": "Memory Limit Not Set"
+      }
+    ],
     "notificationsAlertTitle": [
       {
         "type": 0,
@@ -3534,6 +3816,288 @@
       {
         "type": 0,
         "value": "FR Optimizations may not be configured"
+      }
+    ],
+    "notification_111000": [
+      {
+        "type": 0,
+        "value": "FR Recommendations Are Available"
+      }
+    ],
+    "notification_111101": [
+      {
+        "type": 0,
+        "value": "FR Short Term Recommendations Available"
+      }
+    ],
+    "notification_111102": [
+      {
+        "type": 0,
+        "value": "FR Medium Term Recommendations Available"
+      }
+    ],
+    "notification_111103": [
+      {
+        "type": 0,
+        "value": "FR Long Term Recommendations Available"
+      }
+    ],
+    "notification_112101": [
+      {
+        "type": 0,
+        "value": "FR Cost Recommendations Available"
+      }
+    ],
+    "notification_112102": [
+      {
+        "type": 0,
+        "value": "FR Performance Recommendations Available"
+      }
+    ],
+    "notification_112103": [
+      {
+        "type": 0,
+        "value": "FR Custom Model Recommendations Available"
+      }
+    ],
+    "notification_112104": [
+      {
+        "type": 0,
+        "value": "FR Runtimes Recommendations Available"
+      }
+    ],
+    "notification_120001": [
+      {
+        "type": 0,
+        "value": "FR There is not enough data available to generate a recommendation."
+      }
+    ],
+    "notification_128001": [
+      {
+        "type": 0,
+        "value": "FR Accelerator Recommendations are available"
+      }
+    ],
+    "notification_221001": [
+      {
+        "type": 0,
+        "value": "FR Number of pods cannot be zero"
+      }
+    ],
+    "notification_221002": [
+      {
+        "type": 0,
+        "value": "FR Number of pods cannot be negative"
+      }
+    ],
+    "notification_221003": [
+      {
+        "type": 0,
+        "value": "FR Duration hours cannot be zero"
+      }
+    ],
+    "notification_221004": [
+      {
+        "type": 0,
+        "value": "FR Duration hours cannot be negative"
+      }
+    ],
+    "notification_221005": [
+      {
+        "type": 0,
+        "value": "FR Not enough data available to determine Pod Count"
+      }
+    ],
+    "notification_223001": [
+      {
+        "type": 0,
+        "value": "FR Amount field is missing in the CPU Section"
+      }
+    ],
+    "notification_223002": [
+      {
+        "type": 0,
+        "value": "FR Invalid Amount in CPU Section"
+      }
+    ],
+    "notification_223003": [
+      {
+        "type": 0,
+        "value": "FR Format field is missing in CPU Section"
+      }
+    ],
+    "notification_223004": [
+      {
+        "type": 0,
+        "value": "FR Invalid Format in CPU Section"
+      }
+    ],
+    "notification_224001": [
+      {
+        "type": 0,
+        "value": "FR Amount field is missing in the Memory Section"
+      }
+    ],
+    "notification_224002": [
+      {
+        "type": 0,
+        "value": "FR Invalid Amount in Memory Section"
+      }
+    ],
+    "notification_224003": [
+      {
+        "type": 0,
+        "value": "FR Format field is missing in Memory Section"
+      }
+    ],
+    "notification_224004": [
+      {
+        "type": 0,
+        "value": "FR Invalid Format in Memory Section"
+      }
+    ],
+    "notification_321001": [
+      {
+        "type": 0,
+        "value": "FR Pod count is derived from CPU usage metric data"
+      }
+    ],
+    "notification_321002": [
+      {
+        "type": 0,
+        "value": "FR Pod count is derived from Memory usage metric data"
+      }
+    ],
+    "notification_323001": [
+      {
+        "type": 0,
+        "value": "FR CPU Usage is less than a millicore, No CPU Recommendations can be generated"
+      }
+    ],
+    "notification_323002": [
+      {
+        "type": 0,
+        "value": "FR CPU usage is zero, No CPU Recommendations can be generated"
+      }
+    ],
+    "notification_323003": [
+      {
+        "type": 0,
+        "value": "FR CPU metrics are not available, No CPU Recommendations can be generated"
+      }
+    ],
+    "notification_323004": [
+      {
+        "type": 0,
+        "value": "FR Workload is optimised wrt CPU REQUESTS, no changes needed"
+      }
+    ],
+    "notification_323005": [
+      {
+        "type": 0,
+        "value": "FR Workload is optimised wrt CPU LIMITS, no changes needed"
+      }
+    ],
+    "notification_323006": [
+      {
+        "type": 0,
+        "value": "FR Workload is under-provisioned wrt CPU REQUESTS"
+      }
+    ],
+    "notification_323007": [
+      {
+        "type": 0,
+        "value": "FR Workload is over-provisioned wrt CPU REQUESTS"
+      }
+    ],
+    "notification_323008": [
+      {
+        "type": 0,
+        "value": "FR Workload is under-provisioned wrt CPU LIMITS"
+      }
+    ],
+    "notification_323009": [
+      {
+        "type": 0,
+        "value": "FR Workload is over-provisioned wrt CPU LIMITS"
+      }
+    ],
+    "notification_324001": [
+      {
+        "type": 0,
+        "value": "FR Memory usage is zero, No Memory Recommendations can be generated"
+      }
+    ],
+    "notification_324002": [
+      {
+        "type": 0,
+        "value": "FR Memory metrics are not available, No Memory Recommendations can be generated"
+      }
+    ],
+    "notification_324003": [
+      {
+        "type": 0,
+        "value": "FR Workload is optimised wrt MEMORY REQUESTS, no changes needed"
+      }
+    ],
+    "notification_324004": [
+      {
+        "type": 0,
+        "value": "FR Workload is optimised wrt MEMORY LIMITS, no changes needed"
+      }
+    ],
+    "notification_324005": [
+      {
+        "type": 0,
+        "value": "FR Workload is under-provisioned wrt MEMORY REQUESTS"
+      }
+    ],
+    "notification_324006": [
+      {
+        "type": 0,
+        "value": "FR Workload is over-provisioned wrt MEMORY REQUESTS"
+      }
+    ],
+    "notification_324007": [
+      {
+        "type": 0,
+        "value": "FR Workload is under-provisioned wrt MEMORY LIMITS"
+      }
+    ],
+    "notification_324008": [
+      {
+        "type": 0,
+        "value": "FR Workload is over-provisioned wrt MEMORY LIMITS"
+      }
+    ],
+    "notification_328001": [
+      {
+        "type": 0,
+        "value": "FR Accelerator is not supported by kruize"
+      }
+    ],
+    "notification_423001": [
+      {
+        "type": 0,
+        "value": "FR CPU Limit Not Set"
+      }
+    ],
+    "notification_523001": [
+      {
+        "type": 0,
+        "value": "FR CPU Request Not Set"
+      }
+    ],
+    "notification_524001": [
+      {
+        "type": 0,
+        "value": "FR Memory Request Not Set"
+      }
+    ],
+    "notification_524002": [
+      {
+        "type": 0,
+        "value": "FR Memory Limit Not Set"
       }
     ],
     "notificationsAlertTitle": [
