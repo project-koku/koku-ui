@@ -1383,12 +1383,6 @@
         "value": "Cost models"
       }
     ],
-    "costModelsActions": [
-      {
-        "type": 0,
-        "value": "Cost model actions"
-      }
-    ],
     "costModelsAddGpu": [
       {
         "type": 0,
@@ -1427,56 +1421,10 @@
         "pluralType": "cardinal"
       }
     ],
-    "costModelsAssignSourcesErrorDesc": [
-      {
-        "type": 0,
-        "value": "You cannot assign a integration at this time. Try refreshing this page. If the problem persists, contact your organization administrator or visit our "
-      },
-      {
-        "type": 1,
-        "value": "url"
-      },
-      {
-        "type": 0,
-        "value": " for known outages."
-      }
-    ],
-    "costModelsAssignSourcesErrorTitle": [
-      {
-        "type": 0,
-        "value": "This action is temporarily unavailable"
-      }
-    ],
-    "costModelsAssignSourcesParen": [
-      {
-        "type": 0,
-        "value": "Assign integrations"
-      }
-    ],
     "costModelsAssignedSources": [
       {
         "type": 0,
         "value": "Assigned integrations"
-      }
-    ],
-    "costModelsAvailableSources": [
-      {
-        "type": 0,
-        "value": "The following integrations are assigned to my production cost model:"
-      }
-    ],
-    "costModelsCanDelete": [
-      {
-        "type": 0,
-        "value": "This action will delete "
-      },
-      {
-        "type": 1,
-        "value": "name"
-      },
-      {
-        "type": 0,
-        "value": " cost model from the system. This action cannot be undone"
       }
     ],
     "costModelsCanNotDelete": [
@@ -1535,12 +1483,6 @@
         "value": "Should not exceed 500 characters"
       }
     ],
-    "costModelsDetailsTitle": [
-      {
-        "type": 0,
-        "value": "Cost model details"
-      }
-    ],
     "costModelsDistributionDesc": [
       {
         "type": 0,
@@ -1571,34 +1513,10 @@
         "value": "Read about setting up a cost model"
       }
     ],
-    "costModelsEnterGpuDesc": [
-      {
-        "type": 0,
-        "value": "Enter a description"
-      }
-    ],
-    "costModelsEnterTagDesc": [
-      {
-        "type": 0,
-        "value": "Enter a tag description"
-      }
-    ],
-    "costModelsEnterTagKey": [
-      {
-        "type": 0,
-        "value": "Enter a tag key"
-      }
-    ],
     "costModelsEnterTagRate": [
       {
         "type": 0,
         "value": "Enter rate by tag"
-      }
-    ],
-    "costModelsEnterTagValue": [
-      {
-        "type": 0,
-        "value": "Enter a tag value"
       }
     ],
     "costModelsErrorDesc": [
@@ -1695,18 +1613,6 @@
         "value": "A discount rate of (-) 100% reduces the base costs of your integrations to 0."
       }
     ],
-    "costModelsFilterPlaceholder": [
-      {
-        "type": 0,
-        "value": "Filter by name..."
-      }
-    ],
-    "costModelsFilterTagKey": [
-      {
-        "type": 0,
-        "value": "Filter by tag key"
-      }
-    ],
     "costModelsGoTo": [
       {
         "type": 0,
@@ -1779,24 +1685,6 @@
         "value": "This cost model is linked to price lists. When assignments or rates change, cost and charge data can refresh in the background. In many environments, updated figures appear within about 15 to 60 minutes; during busy periods it can take a few hours. Dismissing this notice only hides the reminder and does not stop processing. Changes will apply only to data from the current month onwards; historical data from past months will not be affected."
       }
     ],
-    "costModelsRefreshDialog": [
-      {
-        "type": 0,
-        "value": "Refresh this dialog"
-      }
-    ],
-    "costModelsRemoveGpuLabel": [
-      {
-        "type": 0,
-        "value": "Remove GPU value"
-      }
-    ],
-    "costModelsRemoveTagLabel": [
-      {
-        "type": 0,
-        "value": "Remove tag value"
-      }
-    ],
     "costModelsRouterErrorTitle": [
       {
         "type": 0,
@@ -1807,18 +1695,6 @@
       {
         "type": 0,
         "value": "Server error: could not get the cost model."
-      }
-    ],
-    "costModelsSelectMeasurement": [
-      {
-        "type": 0,
-        "value": "Select measurement"
-      }
-    ],
-    "costModelsSelectMetric": [
-      {
-        "type": 0,
-        "value": "Select metric"
       }
     ],
     "costModelsSourceDelete": [
@@ -1865,12 +1741,6 @@
       {
         "type": 0,
         "value": "No integrations are assigned"
-      }
-    ],
-    "costModelsSourceTableAriaLabel": [
-      {
-        "type": 0,
-        "value": "Integrations table"
       }
     ],
     "costModelsSuccess": [
@@ -1922,12 +1792,6 @@
         "value": "Changes will be reflected in report summarizations within 24 hours"
       }
     ],
-    "costModelsTableAriaLabel": [
-      {
-        "type": 0,
-        "value": "Cost models table"
-      }
-    ],
     "costModelsTagRateTableKey": [
       {
         "type": 0,
@@ -1972,42 +1836,10 @@
         "value": "Create cost model"
       }
     ],
-    "costModelsWizardCreatePriceList": [
-      {
-        "type": 0,
-        "value": "Create a price list"
-      }
-    ],
     "costModelsWizardEmptySourceTypeLabel": [
       {
         "type": 0,
         "value": "Select integration"
-      }
-    ],
-    "costModelsWizardEmptyStateOtherTime": [
-      {
-        "type": 0,
-        "value": "You can create a price list or modify one at a later time."
-      }
-    ],
-    "costModelsWizardEmptyStateSkipStep": [
-      {
-        "type": 0,
-        "value": "To skip this step, click the "
-      },
-      {
-        "type": 1,
-        "value": "value"
-      },
-      {
-        "type": 0,
-        "value": " button."
-      }
-    ],
-    "costModelsWizardEmptyStateTitle": [
-      {
-        "type": 0,
-        "value": "A price list has not been created."
       }
     ],
     "costModelsWizardGeneralInfoTitle": [
@@ -2016,22 +1848,10 @@
         "value": "Enter general information"
       }
     ],
-    "costModelsWizardNoRatesAdded": [
-      {
-        "type": 0,
-        "value": "No rates were added to the price list"
-      }
-    ],
     "costModelsWizardOnboardOcp": [
       {
         "type": 0,
         "value": "Red Hat OpenShift Container Platform"
-      }
-    ],
-    "costModelsWizardPriceListMetric": [
-      {
-        "type": 0,
-        "value": "Select the metric you want to assign a price to, and specify a measurement unit and rate. You can optionally set multiple rates for particular tags."
       }
     ],
     "costModelsWizardPriceLists": [
@@ -2137,48 +1957,10 @@
         }
       }
     ],
-    "costModelsWizardSourceErrorDesc": [
-      {
-        "type": 0,
-        "value": "Try refreshing this step or you can skip this step (as it is optional) and assign the integration to the cost model at a later time. If the problem persists, contact your organization administrator or visit our "
-      },
-      {
-        "type": 1,
-        "value": "url"
-      },
-      {
-        "type": 0,
-        "value": " for known outages."
-      }
-    ],
-    "costModelsWizardSourceErrorTitle": [
-      {
-        "type": 0,
-        "value": "This step is temporarily unavailable"
-      }
-    ],
     "costModelsWizardSourceSubtitle": [
       {
         "type": 0,
         "value": "Select one or more integrations to this cost model. You can skip this step and assign the cost model to a integration at a later time. An integration will be unavailable for selection if a cost model is already assigned to it."
-      }
-    ],
-    "costModelsWizardSourceTableAriaLabel": [
-      {
-        "type": 0,
-        "value": "Assign integrations to cost model table"
-      }
-    ],
-    "costModelsWizardSourceTableCostModel": [
-      {
-        "type": 0,
-        "value": "Cost model assigned"
-      }
-    ],
-    "costModelsWizardSourceTableDefaultCostModel": [
-      {
-        "type": 0,
-        "value": "Default cost model"
       }
     ],
     "costModelsWizardSourceTitle": [
@@ -2217,12 +1999,6 @@
       {
         "type": 0,
         "value": "Assign an integration to the cost model"
-      }
-    ],
-    "costModelsWizardSubTitleTable": [
-      {
-        "type": 0,
-        "value": "The following is a list of rates you have set so far for this price list."
       }
     ],
     "costModelsWizardWarningSources": [
@@ -2388,12 +2164,6 @@
       {
         "type": 0,
         "value": "Create a price list"
-      }
-    ],
-    "createRate": [
-      {
-        "type": 0,
-        "value": "Create rate"
       }
     ],
     "createTagMapping": [
@@ -9657,12 +9427,6 @@
         "value": "Efficiency"
       }
     ],
-    "emptyFilterSourceStateSubtitle": [
-      {
-        "type": 0,
-        "value": "Sorry, no source with the given filter was found."
-      }
-    ],
     "emptyFilterStateSubtitle": [
       {
         "type": 0,
@@ -9803,12 +9567,6 @@
       {
         "type": 0,
         "value": "Currency pair"
-      }
-    ],
-    "exchangeRateCurrencyPairDesc": [
-      {
-        "type": 0,
-        "value": "If a code is not yet on in the Currencies tab, it is turned on when you save, so this custom window and the daily reference can both work for that path over time."
       }
     ],
     "exchangeRateDesc": [
@@ -16002,12 +15760,6 @@
         "value": "Koku metrics operator"
       }
     ],
-    "lastProcessed": [
-      {
-        "type": 0,
-        "value": "Last processed"
-      }
-    ],
     "lastUpdated": [
       {
         "type": 0,
@@ -16102,12 +15854,6 @@
       {
         "type": 0,
         "value": "Measurement"
-      }
-    ],
-    "measurementPlaceholder": [
-      {
-        "type": 0,
-        "value": "Filter by measurements"
       }
     ],
     "measurementValues": [
@@ -16373,12 +16119,6 @@
         "value": "Metric"
       }
     ],
-    "metricPlaceholder": [
-      {
-        "type": 0,
-        "value": "Filter by metrics"
-      }
-    ],
     "metricValues": [
       {
         "type": 5,
@@ -16587,12 +16327,6 @@
       {
         "type": 0,
         "value": "New version available"
-      }
-    ],
-    "next": [
-      {
-        "type": 0,
-        "value": "next"
       }
     ],
     "no": [
@@ -17510,66 +17244,6 @@
         "value": "You must unassign any price lists before you can edit this currency."
       }
     ],
-    "priceListDeleteRate": [
-      {
-        "type": 0,
-        "value": "Delete rate"
-      }
-    ],
-    "priceListDeleteRateDesc": [
-      {
-        "type": 6,
-        "value": "count",
-        "options": {
-          "one": {
-            "value": [
-              {
-                "type": 0,
-                "value": "This action will remove "
-              },
-              {
-                "type": 1,
-                "value": "metric"
-              },
-              {
-                "type": 0,
-                "value": " rate from "
-              },
-              {
-                "type": 1,
-                "value": "costModel"
-              }
-            ]
-          },
-          "other": {
-            "value": [
-              {
-                "type": 0,
-                "value": "This action will remove "
-              },
-              {
-                "type": 1,
-                "value": "metric"
-              },
-              {
-                "type": 0,
-                "value": " rate from "
-              },
-              {
-                "type": 1,
-                "value": "costModel"
-              },
-              {
-                "type": 0,
-                "value": ", which is assigned to the following integrations:"
-              }
-            ]
-          }
-        },
-        "offset": 0,
-        "pluralType": "cardinal"
-      }
-    ],
     "priceListDesc": [
       {
         "type": 0,
@@ -17662,12 +17336,6 @@
       {
         "type": 0,
         "value": "No rates are set"
-      }
-    ],
-    "priceListEmptyRateDesc": [
-      {
-        "type": 0,
-        "value": "To add rates to the price list, click on the \"Add rate\" button above."
       }
     ],
     "priceListEmptyRates": [
@@ -18109,12 +17777,6 @@
         "value": "Red Hat integration"
       }
     ],
-    "redHatStatusUrl": [
-      {
-        "type": 0,
-        "value": "https://status.redhat.com"
-      }
-    ],
     "releaseNotes": [
       {
         "type": 0,
@@ -18233,16 +17895,6 @@
       {
         "type": 0,
         "value": "Select projects to add or remove"
-      }
-    ],
-    "selectRow": [
-      {
-        "type": 0,
-        "value": "Select row "
-      },
-      {
-        "type": 1,
-        "value": "value"
       }
     ],
     "selectTags": [
@@ -19415,18 +19067,6 @@
       {
         "type": 0,
         "value": " items)"
-      }
-    ],
-    "toolBarPriceListMeasurementPlaceHolder": [
-      {
-        "type": 0,
-        "value": "Filter by measurements"
-      }
-    ],
-    "toolBarPriceListMetricPlaceHolder": [
-      {
-        "type": 0,
-        "value": "Filter by metrics"
       }
     ],
     "totalCost": [
@@ -21433,12 +21073,6 @@
         "value": "FR Cost models"
       }
     ],
-    "costModelsActions": [
-      {
-        "type": 0,
-        "value": "FR Cost model actions"
-      }
-    ],
     "costModelsAddGpu": [
       {
         "type": 0,
@@ -21477,56 +21111,10 @@
         "pluralType": "cardinal"
       }
     ],
-    "costModelsAssignSourcesErrorDesc": [
-      {
-        "type": 0,
-        "value": "FR You cannot assign a integration at this time. Try refreshing this page. If the problem persists, contact your organization administrator or visit our "
-      },
-      {
-        "type": 1,
-        "value": "url"
-      },
-      {
-        "type": 0,
-        "value": " for known outages."
-      }
-    ],
-    "costModelsAssignSourcesErrorTitle": [
-      {
-        "type": 0,
-        "value": "FR This action is temporarily unavailable"
-      }
-    ],
-    "costModelsAssignSourcesParen": [
-      {
-        "type": 0,
-        "value": "FR Assign integrations"
-      }
-    ],
     "costModelsAssignedSources": [
       {
         "type": 0,
         "value": "FR Assigned integrations"
-      }
-    ],
-    "costModelsAvailableSources": [
-      {
-        "type": 0,
-        "value": "FR The following integrations are assigned to my production cost model:"
-      }
-    ],
-    "costModelsCanDelete": [
-      {
-        "type": 0,
-        "value": "FR This action will delete "
-      },
-      {
-        "type": 1,
-        "value": "name"
-      },
-      {
-        "type": 0,
-        "value": " cost model from the system. This action cannot be undone"
       }
     ],
     "costModelsCanNotDelete": [
@@ -21585,12 +21173,6 @@
         "value": "FR Should not exceed 500 characters"
       }
     ],
-    "costModelsDetailsTitle": [
-      {
-        "type": 0,
-        "value": "FR Cost model details"
-      }
-    ],
     "costModelsDistributionDesc": [
       {
         "type": 0,
@@ -21621,34 +21203,10 @@
         "value": "FR Read about setting up a cost model"
       }
     ],
-    "costModelsEnterGpuDesc": [
-      {
-        "type": 0,
-        "value": "FR Enter a description"
-      }
-    ],
-    "costModelsEnterTagDesc": [
-      {
-        "type": 0,
-        "value": "FR Enter a tag description"
-      }
-    ],
-    "costModelsEnterTagKey": [
-      {
-        "type": 0,
-        "value": "FR Enter a tag key"
-      }
-    ],
     "costModelsEnterTagRate": [
       {
         "type": 0,
         "value": "FR Enter rate by tag"
-      }
-    ],
-    "costModelsEnterTagValue": [
-      {
-        "type": 0,
-        "value": "FR Enter a tag value"
       }
     ],
     "costModelsErrorDesc": [
@@ -21745,18 +21303,6 @@
         "value": "FR A discount rate of (-) 100% reduces the base costs of your integrations to 0."
       }
     ],
-    "costModelsFilterPlaceholder": [
-      {
-        "type": 0,
-        "value": "FR Filter by name..."
-      }
-    ],
-    "costModelsFilterTagKey": [
-      {
-        "type": 0,
-        "value": "FR Filter by tag key"
-      }
-    ],
     "costModelsGoTo": [
       {
         "type": 0,
@@ -21829,24 +21375,6 @@
         "value": "FR This cost model is linked to price lists. When assignments or rates change, cost and charge data can refresh in the background. In many environments, updated figures appear within about 15 to 60 minutes; during busy periods it can take a few hours. Dismissing this notice only hides the reminder and does not stop processing. Changes will apply only to data from the current month onwards; historical data from past months will not be affected."
       }
     ],
-    "costModelsRefreshDialog": [
-      {
-        "type": 0,
-        "value": "FR Refresh this dialog"
-      }
-    ],
-    "costModelsRemoveGpuLabel": [
-      {
-        "type": 0,
-        "value": "FR Remove GPU value"
-      }
-    ],
-    "costModelsRemoveTagLabel": [
-      {
-        "type": 0,
-        "value": "FR Remove tag value"
-      }
-    ],
     "costModelsRouterErrorTitle": [
       {
         "type": 0,
@@ -21857,18 +21385,6 @@
       {
         "type": 0,
         "value": "FR Server error: could not get the cost model."
-      }
-    ],
-    "costModelsSelectMeasurement": [
-      {
-        "type": 0,
-        "value": "FR Select measurement"
-      }
-    ],
-    "costModelsSelectMetric": [
-      {
-        "type": 0,
-        "value": "FR Select metric"
       }
     ],
     "costModelsSourceDelete": [
@@ -21915,12 +21431,6 @@
       {
         "type": 0,
         "value": "FR No integrations are assigned"
-      }
-    ],
-    "costModelsSourceTableAriaLabel": [
-      {
-        "type": 0,
-        "value": "FR Integrations table"
       }
     ],
     "costModelsSuccess": [
@@ -21972,12 +21482,6 @@
         "value": "FR Changes will be reflected in report summarizations within 24 hours"
       }
     ],
-    "costModelsTableAriaLabel": [
-      {
-        "type": 0,
-        "value": "FR Cost models table"
-      }
-    ],
     "costModelsTagRateTableKey": [
       {
         "type": 0,
@@ -22022,42 +21526,10 @@
         "value": "FR Create cost model"
       }
     ],
-    "costModelsWizardCreatePriceList": [
-      {
-        "type": 0,
-        "value": "FR Create a price list"
-      }
-    ],
     "costModelsWizardEmptySourceTypeLabel": [
       {
         "type": 0,
         "value": "FR Select integration"
-      }
-    ],
-    "costModelsWizardEmptyStateOtherTime": [
-      {
-        "type": 0,
-        "value": "FR You can create a price list or modify one at a later time."
-      }
-    ],
-    "costModelsWizardEmptyStateSkipStep": [
-      {
-        "type": 0,
-        "value": "FR To skip this step, click the "
-      },
-      {
-        "type": 1,
-        "value": "value"
-      },
-      {
-        "type": 0,
-        "value": " button."
-      }
-    ],
-    "costModelsWizardEmptyStateTitle": [
-      {
-        "type": 0,
-        "value": "FR A price list has not been created."
       }
     ],
     "costModelsWizardGeneralInfoTitle": [
@@ -22066,22 +21538,10 @@
         "value": "FR Enter general information"
       }
     ],
-    "costModelsWizardNoRatesAdded": [
-      {
-        "type": 0,
-        "value": "FR No rates were added to the price list"
-      }
-    ],
     "costModelsWizardOnboardOcp": [
       {
         "type": 0,
         "value": "FR Red Hat OpenShift Container Platform"
-      }
-    ],
-    "costModelsWizardPriceListMetric": [
-      {
-        "type": 0,
-        "value": "FR Select the metric you want to assign a price to, and specify a measurement unit and rate. You can optionally set multiple rates for particular tags."
       }
     ],
     "costModelsWizardPriceLists": [
@@ -22187,48 +21647,10 @@
         }
       }
     ],
-    "costModelsWizardSourceErrorDesc": [
-      {
-        "type": 0,
-        "value": "FR Try refreshing this step or you can skip this step (as it is optional) and assign the integration to the cost model at a later time. If the problem persists, contact your organization administrator or visit our "
-      },
-      {
-        "type": 1,
-        "value": "url"
-      },
-      {
-        "type": 0,
-        "value": " for known outages."
-      }
-    ],
-    "costModelsWizardSourceErrorTitle": [
-      {
-        "type": 0,
-        "value": "FR This step is temporarily unavailable"
-      }
-    ],
     "costModelsWizardSourceSubtitle": [
       {
         "type": 0,
         "value": "FR Select one or more integrations to this cost model. You can skip this step and assign the cost model to a integration at a later time. An integration will be unavailable for selection if a cost model is already assigned to it."
-      }
-    ],
-    "costModelsWizardSourceTableAriaLabel": [
-      {
-        "type": 0,
-        "value": "FR Assign integrations to cost model table"
-      }
-    ],
-    "costModelsWizardSourceTableCostModel": [
-      {
-        "type": 0,
-        "value": "FR Cost model assigned"
-      }
-    ],
-    "costModelsWizardSourceTableDefaultCostModel": [
-      {
-        "type": 0,
-        "value": "FR Default cost model"
       }
     ],
     "costModelsWizardSourceTitle": [
@@ -22267,12 +21689,6 @@
       {
         "type": 0,
         "value": "FR Assign an integration to the cost model"
-      }
-    ],
-    "costModelsWizardSubTitleTable": [
-      {
-        "type": 0,
-        "value": "FR The following is a list of rates you have set so far for this price list."
       }
     ],
     "costModelsWizardWarningSources": [
@@ -22438,12 +21854,6 @@
       {
         "type": 0,
         "value": "FR Create a price list"
-      }
-    ],
-    "createRate": [
-      {
-        "type": 0,
-        "value": "FR Create rate"
       }
     ],
     "createTagMapping": [
@@ -29707,12 +29117,6 @@
         "value": "FR Efficiency"
       }
     ],
-    "emptyFilterSourceStateSubtitle": [
-      {
-        "type": 0,
-        "value": "FR Sorry, no source with the given filter was found."
-      }
-    ],
     "emptyFilterStateSubtitle": [
       {
         "type": 0,
@@ -29853,12 +29257,6 @@
       {
         "type": 0,
         "value": "FR Currency pair"
-      }
-    ],
-    "exchangeRateCurrencyPairDesc": [
-      {
-        "type": 0,
-        "value": "FR If a code is not yet on in the Currencies tab, it is turned on when you save, so this custom window and the daily reference can both work for that path over time."
       }
     ],
     "exchangeRateDesc": [
@@ -36052,12 +35450,6 @@
         "value": "FR Koku metrics operator"
       }
     ],
-    "lastProcessed": [
-      {
-        "type": 0,
-        "value": "FR Last processed"
-      }
-    ],
     "lastUpdated": [
       {
         "type": 0,
@@ -36152,12 +35544,6 @@
       {
         "type": 0,
         "value": "FR Measurement"
-      }
-    ],
-    "measurementPlaceholder": [
-      {
-        "type": 0,
-        "value": "FR Filter by measurements"
       }
     ],
     "measurementValues": [
@@ -36423,12 +35809,6 @@
         "value": "FR Metric"
       }
     ],
-    "metricPlaceholder": [
-      {
-        "type": 0,
-        "value": "FR Filter by metrics"
-      }
-    ],
     "metricValues": [
       {
         "type": 5,
@@ -36637,12 +36017,6 @@
       {
         "type": 0,
         "value": "FR New version available"
-      }
-    ],
-    "next": [
-      {
-        "type": 0,
-        "value": "FR next"
       }
     ],
     "no": [
@@ -37560,66 +36934,6 @@
         "value": "FR You must unassign any price lists before you can edit this currency."
       }
     ],
-    "priceListDeleteRate": [
-      {
-        "type": 0,
-        "value": "FR Delete rate"
-      }
-    ],
-    "priceListDeleteRateDesc": [
-      {
-        "type": 6,
-        "value": "count",
-        "options": {
-          "one": {
-            "value": [
-              {
-                "type": 0,
-                "value": "FR This action will remove "
-              },
-              {
-                "type": 1,
-                "value": "metric"
-              },
-              {
-                "type": 0,
-                "value": " rate from "
-              },
-              {
-                "type": 1,
-                "value": "costModel"
-              }
-            ]
-          },
-          "other": {
-            "value": [
-              {
-                "type": 0,
-                "value": "FR This action will remove "
-              },
-              {
-                "type": 1,
-                "value": "metric"
-              },
-              {
-                "type": 0,
-                "value": " rate from "
-              },
-              {
-                "type": 1,
-                "value": "costModel"
-              },
-              {
-                "type": 0,
-                "value": ", which is assigned to the following integrations:"
-              }
-            ]
-          }
-        },
-        "offset": 0,
-        "pluralType": "cardinal"
-      }
-    ],
     "priceListDesc": [
       {
         "type": 0,
@@ -37712,12 +37026,6 @@
       {
         "type": 0,
         "value": "FR No rates are set"
-      }
-    ],
-    "priceListEmptyRateDesc": [
-      {
-        "type": 0,
-        "value": "FR To add rates to the price list, click on the \"Add rate\" button above."
       }
     ],
     "priceListEmptyRates": [
@@ -38159,12 +37467,6 @@
         "value": "FR Red Hat integration"
       }
     ],
-    "redHatStatusUrl": [
-      {
-        "type": 0,
-        "value": "https://status.redhat.com"
-      }
-    ],
     "releaseNotes": [
       {
         "type": 0,
@@ -38283,16 +37585,6 @@
       {
         "type": 0,
         "value": "FR Select projects to add or remove"
-      }
-    ],
-    "selectRow": [
-      {
-        "type": 0,
-        "value": "FR Select row "
-      },
-      {
-        "type": 1,
-        "value": "value"
       }
     ],
     "selectTags": [
@@ -39465,18 +38757,6 @@
       {
         "type": 0,
         "value": " items)"
-      }
-    ],
-    "toolBarPriceListMeasurementPlaceHolder": [
-      {
-        "type": 0,
-        "value": "FR Filter by measurements"
-      }
-    ],
-    "toolBarPriceListMetricPlaceHolder": [
-      {
-        "type": 0,
-        "value": "FR Filter by metrics"
       }
     ],
     "totalCost": [

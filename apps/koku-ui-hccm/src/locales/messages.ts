@@ -610,11 +610,6 @@ const messages = defineMessages({
     description: 'Cost models',
     id: 'costModels',
   },
-  costModelsActions: {
-    defaultMessage: 'Cost model actions',
-    description: 'Cost models',
-    id: 'costModelsActions',
-  },
   costModelsAddGpu: {
     defaultMessage: 'Add more GPUs',
     description: 'Add more GPUs',
@@ -630,36 +625,10 @@ const messages = defineMessages({
     description: 'Assign integrations -- plural or singular',
     id: 'costModelsAssignSources',
   },
-  costModelsAssignSourcesErrorDesc: {
-    defaultMessage:
-      'You cannot assign a integration at this time. Try refreshing this page. If the problem persists, contact your organization administrator or visit our {url} for known outages.',
-    description: 'You cannot assign a integration at this time',
-    id: 'costModelsAssignSourcesErrorDesc',
-  },
-  costModelsAssignSourcesErrorTitle: {
-    defaultMessage: 'This action is temporarily unavailable',
-    description: 'This action is temporarily unavailable',
-    id: 'costModelsAssignSourcesErrorTitle',
-  },
-  costModelsAssignSourcesParen: {
-    defaultMessage: 'Assign integrations',
-    description: 'Assign integrations',
-    id: 'costModelsAssignSourcesParen',
-  },
   costModelsAssignedSources: {
     defaultMessage: 'Assigned integrations',
     description: 'Assigned integrations',
     id: 'costModelsAssignedSources',
-  },
-  costModelsAvailableSources: {
-    defaultMessage: 'The following integrations are assigned to my production cost model:',
-    description: 'The following integrations are assigned to my production cost model:',
-    id: 'costModelsAvailableSources',
-  },
-  costModelsCanDelete: {
-    defaultMessage: 'This action will delete {name} cost model from the system. This action cannot be undone',
-    description: 'This action will delete {name} cost model from the system. This action cannot be undone',
-    id: 'costModelsCanDelete',
   },
   costModelsCanNotDelete: {
     defaultMessage: 'The following integrations are assigned to {name} cost model:',
@@ -698,11 +667,6 @@ const messages = defineMessages({
     description: 'Should not exceed 100 characters',
     id: 'costModelsNameTooLong',
   },
-  costModelsDetailsTitle: {
-    defaultMessage: 'Cost model details',
-    description: 'Cost model details',
-    id: 'costModelsDetailsTitle',
-  },
   costModelsDistributionDesc: {
     defaultMessage:
       'The following is the type of metric that is set to be used when distributing costs to the project level breakdowns.',
@@ -732,30 +696,10 @@ const messages = defineMessages({
     description: 'Read about setting up a cost model',
     id: 'costModelsEmptyStateLearnMore',
   },
-  costModelsEnterGpuDesc: {
-    defaultMessage: 'Enter a description',
-    description: 'Enter a description',
-    id: 'costModelsEnterGpuDesc',
-  },
-  costModelsEnterTagDesc: {
-    defaultMessage: 'Enter a tag description',
-    description: 'Enter a tag description',
-    id: 'costModelsEnterTagDesc',
-  },
-  costModelsEnterTagKey: {
-    defaultMessage: 'Enter a tag key',
-    description: 'Enter a tag key',
-    id: 'costModelsEnterTagKey',
-  },
   costModelsEnterTagRate: {
     defaultMessage: 'Enter rate by tag',
     description: 'Enter rate by tag',
     id: 'costModelsEnterTagRate',
-  },
-  costModelsEnterTagValue: {
-    defaultMessage: 'Enter a tag value',
-    description: 'Enter a tag value',
-    id: 'costModelsEnterTagValue',
   },
   costModelsErrorDesc: {
     defaultMessage:
@@ -799,16 +743,6 @@ const messages = defineMessages({
     defaultMessage: 'A discount rate of (-) 100% reduces the base costs of your integrations to 0.',
     description: 'A discount rate of (-) 100% reduces the base costs of your integrations to 0.',
     id: 'costModelsExamplesReduceZero',
-  },
-  costModelsFilterPlaceholder: {
-    defaultMessage: 'Filter by name...',
-    description: 'Filter by name',
-    id: 'costModelsFilterPlaceholder',
-  },
-  costModelsFilterTagKey: {
-    defaultMessage: 'Filter by tag key',
-    description: 'Filter by tag key',
-    id: 'costModelsFilterTagKey',
   },
   costModelsGoTo: {
     defaultMessage: 'Go to Cost models',
@@ -866,21 +800,6 @@ const messages = defineMessages({
     description: 'Recalculating charges',
     id: 'costModelsRecalculateDesc',
   },
-  costModelsRefreshDialog: {
-    defaultMessage: 'Refresh this dialog',
-    description: 'Refresh this dialog',
-    id: 'costModelsRefreshDialog',
-  },
-  costModelsRemoveGpuLabel: {
-    defaultMessage: 'Remove GPU value',
-    description: 'Remove GPU value',
-    id: 'costModelsRemoveGpuLabel',
-  },
-  costModelsRemoveTagLabel: {
-    defaultMessage: 'Remove tag value',
-    description: 'Remove tag value',
-    id: 'costModelsRemoveTagLabel',
-  },
   costModelsRouterErrorTitle: {
     defaultMessage: 'Fail routing to cost model',
     description: 'Cost models router error title',
@@ -890,16 +809,6 @@ const messages = defineMessages({
     defaultMessage: 'Server error: could not get the cost model.',
     description: 'Server error: could not get the cost model.',
     id: 'costModelsRouterServerError',
-  },
-  costModelsSelectMeasurement: {
-    defaultMessage: 'Select measurement',
-    description: 'Select measurement',
-    id: 'costModelsSelectMeasurement',
-  },
-  costModelsSelectMetric: {
-    defaultMessage: 'Select metric',
-    description: 'Select metric',
-    id: 'costModelsSelectMetric',
   },
   costModelsSourceDelete: {
     defaultMessage: 'Unassign',
@@ -928,11 +837,6 @@ const messages = defineMessages({
     description: 'No integrations are assigned',
     id: 'costModelsSourceEmptyStateTitle',
   },
-  costModelsSourceTableAriaLabel: {
-    defaultMessage: 'Integrations table',
-    description: 'Integrations table',
-    id: 'costModelsSourceTableAriaLabel',
-  },
   costModelsSuccess: {
     defaultMessage:
       '{value, select, ' +
@@ -948,11 +852,6 @@ const messages = defineMessages({
     defaultMessage: 'Changes will be reflected in report summarizations within 24 hours',
     description: 'Changes will be reflected in report summarizations within 24 hours',
     id: 'costModelsSuccessChanges',
-  },
-  costModelsTableAriaLabel: {
-    defaultMessage: 'Cost models table',
-    description: 'Cost models table',
-    id: 'costModelsTableAriaLabel',
   },
   costModelsTagRateTableKey: {
     defaultMessage: 'Tag key',
@@ -984,40 +883,15 @@ const messages = defineMessages({
     description: 'Create cost model',
     id: 'costModelsWizardCreateCostModel',
   },
-  costModelsWizardCreatePriceList: {
-    defaultMessage: 'Create a price list',
-    description: 'Create a price list',
-    id: 'costModelsWizardCreatePriceList',
-  },
   costModelsWizardEmptySourceTypeLabel: {
     defaultMessage: 'Select integration',
     description: 'Select integration',
     id: 'costModelsWizardEmptySourceTypeLabel',
   },
-  costModelsWizardEmptyStateOtherTime: {
-    defaultMessage: 'You can create a price list or modify one at a later time.',
-    description: 'You can create a price list or modify one at a later time.',
-    id: 'costModelsWizardEmptyStateOtherTime',
-  },
-  costModelsWizardEmptyStateSkipStep: {
-    defaultMessage: 'To skip this step, click the {value} button.',
-    description: 'To skip this step, click the {next} button.',
-    id: 'costModelsWizardEmptyStateSkipStep',
-  },
-  costModelsWizardEmptyStateTitle: {
-    defaultMessage: 'A price list has not been created.',
-    description: 'A price list has not been created.',
-    id: 'costModelsWizardEmptyStateTitle',
-  },
   costModelsWizardGeneralInfoTitle: {
     defaultMessage: 'Enter general information',
     description: 'Enter general information',
     id: 'costModelsWizardGeneralInfoTitle',
-  },
-  costModelsWizardNoRatesAdded: {
-    defaultMessage: 'No rates were added to the price list',
-    description: 'No rates were added to the price list',
-    id: 'costModelsWizardNoRatesAdded',
   },
   costModelsWizardOnboardOcp: {
     defaultMessage: 'Red Hat OpenShift Container Platform',
@@ -1028,13 +902,6 @@ const messages = defineMessages({
     defaultMessage: 'Price lists (optional)',
     description: 'Price lists (optional)',
     id: 'costModelsWizardPriceLists',
-  },
-  costModelsWizardPriceListMetric: {
-    defaultMessage:
-      'Select the metric you want to assign a price to, and specify a measurement unit and rate. You can optionally set multiple rates for particular tags.',
-    description:
-      'Select the metric you want to assign a price to, and specify a measurement unit and rate. You can optionally set multiple rates for particular tags.',
-    id: 'costModelsWizardPriceListMetric',
   },
   costModelsWizardRateAriaLabel: {
     defaultMessage: 'Assign rate',
@@ -1076,38 +943,12 @@ const messages = defineMessages({
     description: 'Select from the following {value} integrations:',
     id: 'costModelsWizardSourceCaption',
   },
-  costModelsWizardSourceErrorDesc: {
-    defaultMessage:
-      'Try refreshing this step or you can skip this step (as it is optional) and assign the integration to the cost model at a later time. If the problem persists, contact your organization administrator or visit our {url} for known outages.',
-    description: 'This step is temporarily unavailable',
-    id: 'costModelsWizardSourceErrorDesc',
-  },
-  costModelsWizardSourceErrorTitle: {
-    defaultMessage: 'This step is temporarily unavailable',
-    description: 'This step is temporarily unavailable',
-    id: 'costModelsWizardSourceErrorTitle',
-  },
   costModelsWizardSourceSubtitle: {
     defaultMessage:
       'Select one or more integrations to this cost model. You can skip this step and assign the cost model to a integration at a later time. An integration will be unavailable for selection if a cost model is already assigned to it.',
     description:
       'Select one or more integrations to this cost model. You can skip this step and assign the cost model to a integration at a later time. An integration will be unavailable for selection if a cost model is already assigned to it.',
     id: 'costModelsWizardSourceSubtitle',
-  },
-  costModelsWizardSourceTableAriaLabel: {
-    defaultMessage: 'Assign integrations to cost model table',
-    description: 'Assign integrations to cost model table',
-    id: 'costModelsWizardSourceTableAriaLabel',
-  },
-  costModelsWizardSourceTableCostModel: {
-    defaultMessage: 'Cost model assigned',
-    description: 'Cost model assigned',
-    id: 'costModelsWizardSourceTableCostModel',
-  },
-  costModelsWizardSourceTableDefaultCostModel: {
-    defaultMessage: 'Default cost model',
-    description: 'Default cost model',
-    id: 'costModelsWizardSourceTableDefaultCostModel',
   },
   costModelsWizardSourceTitle: {
     defaultMessage: 'Assign integrations to the cost model (optional)',
@@ -1134,11 +975,6 @@ const messages = defineMessages({
     defaultMessage: 'Assign an integration to the cost model',
     description: 'Assign an integration to the cost model',
     id: 'costModelsWizardStepsSources',
-  },
-  costModelsWizardSubTitleTable: {
-    defaultMessage: 'The following is a list of rates you have set so far for this price list.',
-    description: 'The following is a list of rates you have set so far for this price list.',
-    id: 'costModelsWizardSubTitleTable',
   },
   costModelsWizardWarningSources: {
     defaultMessage: 'Cannot assign cost model to an integration that is already assigned to another one',
@@ -1264,11 +1100,6 @@ const messages = defineMessages({
     defaultMessage: 'Create a price list',
     description: 'Create a price list',
     id: 'createPriceList',
-  },
-  createRate: {
-    defaultMessage: 'Create rate',
-    description: 'Create rate',
-    id: 'createRate',
   },
   createTagMapping: {
     defaultMessage: 'Create tag mapping',
@@ -2316,11 +2147,6 @@ const messages = defineMessages({
     description: 'Edit price list details',
     id: 'editPriceListTitle',
   },
-  emptyFilterSourceStateSubtitle: {
-    defaultMessage: 'Sorry, no source with the given filter was found.',
-    description: 'Sorry, no source with the given filter was found.',
-    id: 'emptyFilterSourceStateSubtitle',
-  },
   emptyFilterStateSubtitle: {
     defaultMessage: 'Sorry, no data with the given filter was found.',
     description: 'Sorry, no data with the given filter was found.',
@@ -2425,13 +2251,6 @@ const messages = defineMessages({
     defaultMessage: 'Currency pair',
     description: 'Currency pair',
     id: 'exchangeRateCurrencyPair',
-  },
-  exchangeRateCurrencyPairDesc: {
-    defaultMessage:
-      'If a code is not yet on in the Currencies tab, it is turned on when you save, so this custom window and the daily reference can both work for that path over time.',
-    description:
-      'If a code is not yet on in the Currencies tab, it is turned on when you save, so this custom window and the daily reference can both work for that path over time.',
-    id: 'exchangeRateCurrencyPairDesc',
   },
   exchangeRateDesc: {
     defaultMessage:
@@ -3225,11 +3044,6 @@ const messages = defineMessages({
     description: 'Koku metrics operator',
     id: 'kokuMetricsOperator',
   },
-  lastProcessed: {
-    defaultMessage: 'Last processed',
-    description: 'Last processed',
-    id: 'lastProcessed',
-  },
   lastUpdated: {
     defaultMessage: 'Last updated',
     description: 'Last updated',
@@ -3316,11 +3130,6 @@ const messages = defineMessages({
     description: 'Measurement',
     id: 'measurement',
   },
-  measurementPlaceholder: {
-    defaultMessage: 'Filter by measurements',
-    description: 'Filter by measurements',
-    id: 'measurementPlaceholder',
-  },
   measurementValues: {
     defaultMessage:
       '{value, select, ' +
@@ -3376,11 +3185,6 @@ const messages = defineMessages({
     defaultMessage: 'Metric',
     description: 'Metric',
     id: 'metric',
-  },
-  metricPlaceholder: {
-    defaultMessage: 'Filter by metrics',
-    description: 'Filter by metrics',
-    id: 'metricPlaceholder',
   },
   metricValues: {
     defaultMessage:
@@ -3466,11 +3270,6 @@ const messages = defineMessages({
     defaultMessage: 'New version available',
     description: 'New version available',
     id: 'newVersionAvailable',
-  },
-  next: {
-    defaultMessage: 'next',
-    description: 'next',
-    id: 'next',
   },
   no: {
     defaultMessage: 'No',
@@ -4038,18 +3837,6 @@ const messages = defineMessages({
     description: 'You must unassign any price lists before you can edit this currency.',
     id: 'priceListCurrencyUnassign',
   },
-  priceListDeleteRate: {
-    defaultMessage: 'Delete rate',
-    description: 'Delete rate',
-    id: 'priceListDeleteRate',
-  },
-  priceListDeleteRateDesc: {
-    defaultMessage:
-      '{count, plural, one {This action will remove {metric} rate from {costModel}} other {This action will remove {metric} rate from {costModel}, which is assigned to the following integrations:}}',
-    description:
-      'This action will remove {metric} rate from {costModel}, which is assigned to the following integrations:',
-    id: 'priceListDeleteRateDesc',
-  },
   priceListDragRowsDesc: {
     defaultMessage: 'Drag rows to set priority. Save ordering to apply or Cancel to discard changes.',
     description: 'Drag rows to set priority. Save ordering to apply or Cancel to discard changes.',
@@ -4125,11 +3912,6 @@ const messages = defineMessages({
     defaultMessage: 'No rates are set',
     description: 'No rates are set',
     id: 'priceListEmptyRate',
-  },
-  priceListEmptyRateDesc: {
-    defaultMessage: 'To add rates to the price list, click on the "Add rate" button above.',
-    description: 'To add rates to the price list, click on the "Add rate" button above.',
-    id: 'priceListEmptyRateDesc',
   },
   priceListEmptyRates: {
     defaultMessage: 'No rates added yet',
@@ -4404,11 +4186,6 @@ const messages = defineMessages({
     description: 'Red Hat integration',
     id: 'redHatIntegration',
   },
-  redHatStatusUrl: {
-    defaultMessage: 'https://status.redhat.com',
-    description: 'Red Hat status url for cloud services',
-    id: 'redHatStatusUrl',
-  },
   releaseNotes: {
     defaultMessage: 'Release notes',
     description: 'Release notes',
@@ -4498,11 +4275,6 @@ const messages = defineMessages({
     defaultMessage: 'Select projects to add or remove',
     description: 'Select projects to add or remove',
     id: 'selectProjects',
-  },
-  selectRow: {
-    defaultMessage: 'Select row {value}',
-    description: 'Select row {value}',
-    id: 'selectRow',
   },
   selectTags: {
     defaultMessage: 'Select tags to enable or disable',
@@ -5012,16 +4784,6 @@ const messages = defineMessages({
     defaultMessage: 'Select page ({value} items)',
     description: 'Select page ({value} items)',
     id: 'toolBarBulkSelectPage',
-  },
-  toolBarPriceListMeasurementPlaceHolder: {
-    defaultMessage: 'Filter by measurements',
-    description: 'Filter by measurements',
-    id: 'toolBarPriceListMeasurementPlaceHolder',
-  },
-  toolBarPriceListMetricPlaceHolder: {
-    defaultMessage: 'Filter by metrics',
-    description: 'Filter by metrics',
-    id: 'toolBarPriceListMetricPlaceHolder',
   },
   totalCost: {
     defaultMessage: 'Total cost',
