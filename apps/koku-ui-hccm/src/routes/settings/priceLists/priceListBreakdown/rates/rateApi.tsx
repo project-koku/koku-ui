@@ -192,7 +192,7 @@ const RateApi: React.FC<RateApiProps> = ({ canWrite, onAdd, onEdit, onDelete, pr
           <CardBody>
             {intl.formatMessage(messages.priceListDesc, {
               learnMore: (
-                <a href={intl.formatMessage(messages.docsPriceList)} rel="noreferrer" target="_blank">
+                <a href={intl.formatMessage(messages.doc_priceList)} rel="noreferrer" target="_blank">
                   {intl.formatMessage(messages.learnMore)}
                 </a>
               ),

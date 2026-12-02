@@ -171,7 +171,7 @@ const TagMapping: React.FC<MappingsProps> = ({ canWrite }) => {
       <div>
         {intl.formatMessage(messages.tagMappingDesc, {
           learnMore: (
-            <a href={intl.formatMessage(messages.docsTagMapping)} rel="noreferrer" target="_blank">
+            <a href={intl.formatMessage(messages.doc_tagMapping)} rel="noreferrer" target="_blank">
               {intl.formatMessage(messages.learnMore)}
             </a>
           ),

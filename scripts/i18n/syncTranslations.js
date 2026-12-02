@@ -39,6 +39,10 @@ const injectLocale = obj => {
   if (Array.isArray(obj)) {
     for (const item of obj) {
       if (item.type === 0) {
+        // Keep http(s) URLs unprefixed so translations:test does not break hrefs
+        if (/^https?:\/\//.test(item.value)) {
+          return;
+        }
         item.value = `${LOCALE.toUpperCase()} ${item.value}`;
         return;
       } else {

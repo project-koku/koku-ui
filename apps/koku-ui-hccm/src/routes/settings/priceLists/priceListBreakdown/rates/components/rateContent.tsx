@@ -778,7 +778,7 @@ const RateContent = forwardRef<RateContentHandle, RateContentProps>(
             <>
               <StackItem>
                 <Alert isInline isPlain title={intl.formatMessage(messages.costModelsGpuDesc)} variant="info">
-                  <a href={intl.formatMessage(messages.docsCostModelsGpu)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_costModelsGpu)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.costModelsGpuLearnMore)}
                   </a>
                 </Alert>

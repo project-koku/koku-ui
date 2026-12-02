@@ -1,6 +1,8 @@
 import { defineMessages } from 'react-intl';
 
-export default defineMessages({
+import docMessages from './docMessages';
+
+const messages = defineMessages({
   actionsColumn: {
     defaultMessage: 'Actions column',
     description: 'Actions column',
@@ -608,11 +610,6 @@ export default defineMessages({
     description: 'Cost models',
     id: 'costModels',
   },
-  costModelsActions: {
-    defaultMessage: 'Cost model actions',
-    description: 'Cost models',
-    id: 'costModelsActions',
-  },
   costModelsAddGpu: {
     defaultMessage: 'Add more GPUs',
     description: 'Add more GPUs',
@@ -628,36 +625,10 @@ export default defineMessages({
     description: 'Assign integrations -- plural or singular',
     id: 'costModelsAssignSources',
   },
-  costModelsAssignSourcesErrorDesc: {
-    defaultMessage:
-      'You cannot assign a integration at this time. Try refreshing this page. If the problem persists, contact your organization administrator or visit our {url} for known outages.',
-    description: 'You cannot assign a integration at this time',
-    id: 'costModelsAssignSourcesErrorDesc',
-  },
-  costModelsAssignSourcesErrorTitle: {
-    defaultMessage: 'This action is temporarily unavailable',
-    description: 'This action is temporarily unavailable',
-    id: 'costModelsAssignSourcesErrorTitle',
-  },
-  costModelsAssignSourcesParen: {
-    defaultMessage: 'Assign integrations',
-    description: 'Assign integrations',
-    id: 'costModelsAssignSourcesParen',
-  },
   costModelsAssignedSources: {
     defaultMessage: 'Assigned integrations',
     description: 'Assigned integrations',
     id: 'costModelsAssignedSources',
-  },
-  costModelsAvailableSources: {
-    defaultMessage: 'The following integrations are assigned to my production cost model:',
-    description: 'The following integrations are assigned to my production cost model:',
-    id: 'costModelsAvailableSources',
-  },
-  costModelsCanDelete: {
-    defaultMessage: 'This action will delete {name} cost model from the system. This action cannot be undone',
-    description: 'This action will delete {name} cost model from the system. This action cannot be undone',
-    id: 'costModelsCanDelete',
   },
   costModelsCanNotDelete: {
     defaultMessage: 'The following integrations are assigned to {name} cost model:',
@@ -696,11 +667,6 @@ export default defineMessages({
     description: 'Should not exceed 100 characters',
     id: 'costModelsNameTooLong',
   },
-  costModelsDetailsTitle: {
-    defaultMessage: 'Cost model details',
-    description: 'Cost model details',
-    id: 'costModelsDetailsTitle',
-  },
   costModelsDistributionDesc: {
     defaultMessage:
       'The following is the type of metric that is set to be used when distributing costs to the project level breakdowns.',
@@ -730,30 +696,10 @@ export default defineMessages({
     description: 'Read about setting up a cost model',
     id: 'costModelsEmptyStateLearnMore',
   },
-  costModelsEnterGpuDesc: {
-    defaultMessage: 'Enter a description',
-    description: 'Enter a description',
-    id: 'costModelsEnterGpuDesc',
-  },
-  costModelsEnterTagDesc: {
-    defaultMessage: 'Enter a tag description',
-    description: 'Enter a tag description',
-    id: 'costModelsEnterTagDesc',
-  },
-  costModelsEnterTagKey: {
-    defaultMessage: 'Enter a tag key',
-    description: 'Enter a tag key',
-    id: 'costModelsEnterTagKey',
-  },
   costModelsEnterTagRate: {
     defaultMessage: 'Enter rate by tag',
     description: 'Enter rate by tag',
     id: 'costModelsEnterTagRate',
-  },
-  costModelsEnterTagValue: {
-    defaultMessage: 'Enter a tag value',
-    description: 'Enter a tag value',
-    id: 'costModelsEnterTagValue',
   },
   costModelsErrorDesc: {
     defaultMessage:
@@ -797,16 +743,6 @@ export default defineMessages({
     defaultMessage: 'A discount rate of (-) 100% reduces the base costs of your integrations to 0.',
     description: 'A discount rate of (-) 100% reduces the base costs of your integrations to 0.',
     id: 'costModelsExamplesReduceZero',
-  },
-  costModelsFilterPlaceholder: {
-    defaultMessage: 'Filter by name...',
-    description: 'Filter by name',
-    id: 'costModelsFilterPlaceholder',
-  },
-  costModelsFilterTagKey: {
-    defaultMessage: 'Filter by tag key',
-    description: 'Filter by tag key',
-    id: 'costModelsFilterTagKey',
   },
   costModelsGoTo: {
     defaultMessage: 'Go to Cost models',
@@ -864,21 +800,6 @@ export default defineMessages({
     description: 'Recalculating charges',
     id: 'costModelsRecalculateDesc',
   },
-  costModelsRefreshDialog: {
-    defaultMessage: 'Refresh this dialog',
-    description: 'Refresh this dialog',
-    id: 'costModelsRefreshDialog',
-  },
-  costModelsRemoveGpuLabel: {
-    defaultMessage: 'Remove GPU value',
-    description: 'Remove GPU value',
-    id: 'costModelsRemoveGpuLabel',
-  },
-  costModelsRemoveTagLabel: {
-    defaultMessage: 'Remove tag value',
-    description: 'Remove tag value',
-    id: 'costModelsRemoveTagLabel',
-  },
   costModelsRouterErrorTitle: {
     defaultMessage: 'Fail routing to cost model',
     description: 'Cost models router error title',
@@ -888,16 +809,6 @@ export default defineMessages({
     defaultMessage: 'Server error: could not get the cost model.',
     description: 'Server error: could not get the cost model.',
     id: 'costModelsRouterServerError',
-  },
-  costModelsSelectMeasurement: {
-    defaultMessage: 'Select measurement',
-    description: 'Select measurement',
-    id: 'costModelsSelectMeasurement',
-  },
-  costModelsSelectMetric: {
-    defaultMessage: 'Select metric',
-    description: 'Select metric',
-    id: 'costModelsSelectMetric',
   },
   costModelsSourceDelete: {
     defaultMessage: 'Unassign',
@@ -926,11 +837,6 @@ export default defineMessages({
     description: 'No integrations are assigned',
     id: 'costModelsSourceEmptyStateTitle',
   },
-  costModelsSourceTableAriaLabel: {
-    defaultMessage: 'Integrations table',
-    description: 'Integrations table',
-    id: 'costModelsSourceTableAriaLabel',
-  },
   costModelsSuccess: {
     defaultMessage:
       '{value, select, ' +
@@ -946,11 +852,6 @@ export default defineMessages({
     defaultMessage: 'Changes will be reflected in report summarizations within 24 hours',
     description: 'Changes will be reflected in report summarizations within 24 hours',
     id: 'costModelsSuccessChanges',
-  },
-  costModelsTableAriaLabel: {
-    defaultMessage: 'Cost models table',
-    description: 'Cost models table',
-    id: 'costModelsTableAriaLabel',
   },
   costModelsTagRateTableKey: {
     defaultMessage: 'Tag key',
@@ -982,40 +883,15 @@ export default defineMessages({
     description: 'Create cost model',
     id: 'costModelsWizardCreateCostModel',
   },
-  costModelsWizardCreatePriceList: {
-    defaultMessage: 'Create a price list',
-    description: 'Create a price list',
-    id: 'costModelsWizardCreatePriceList',
-  },
   costModelsWizardEmptySourceTypeLabel: {
     defaultMessage: 'Select integration',
     description: 'Select integration',
     id: 'costModelsWizardEmptySourceTypeLabel',
   },
-  costModelsWizardEmptyStateOtherTime: {
-    defaultMessage: 'You can create a price list or modify one at a later time.',
-    description: 'You can create a price list or modify one at a later time.',
-    id: 'costModelsWizardEmptyStateOtherTime',
-  },
-  costModelsWizardEmptyStateSkipStep: {
-    defaultMessage: 'To skip this step, click the {value} button.',
-    description: 'To skip this step, click the {next} button.',
-    id: 'costModelsWizardEmptyStateSkipStep',
-  },
-  costModelsWizardEmptyStateTitle: {
-    defaultMessage: 'A price list has not been created.',
-    description: 'A price list has not been created.',
-    id: 'costModelsWizardEmptyStateTitle',
-  },
   costModelsWizardGeneralInfoTitle: {
     defaultMessage: 'Enter general information',
     description: 'Enter general information',
     id: 'costModelsWizardGeneralInfoTitle',
-  },
-  costModelsWizardNoRatesAdded: {
-    defaultMessage: 'No rates were added to the price list',
-    description: 'No rates were added to the price list',
-    id: 'costModelsWizardNoRatesAdded',
   },
   costModelsWizardOnboardOcp: {
     defaultMessage: 'Red Hat OpenShift Container Platform',
@@ -1026,13 +902,6 @@ export default defineMessages({
     defaultMessage: 'Price lists (optional)',
     description: 'Price lists (optional)',
     id: 'costModelsWizardPriceLists',
-  },
-  costModelsWizardPriceListMetric: {
-    defaultMessage:
-      'Select the metric you want to assign a price to, and specify a measurement unit and rate. You can optionally set multiple rates for particular tags.',
-    description:
-      'Select the metric you want to assign a price to, and specify a measurement unit and rate. You can optionally set multiple rates for particular tags.',
-    id: 'costModelsWizardPriceListMetric',
   },
   costModelsWizardRateAriaLabel: {
     defaultMessage: 'Assign rate',
@@ -1074,38 +943,12 @@ export default defineMessages({
     description: 'Select from the following {value} integrations:',
     id: 'costModelsWizardSourceCaption',
   },
-  costModelsWizardSourceErrorDesc: {
-    defaultMessage:
-      'Try refreshing this step or you can skip this step (as it is optional) and assign the integration to the cost model at a later time. If the problem persists, contact your organization administrator or visit our {url} for known outages.',
-    description: 'This step is temporarily unavailable',
-    id: 'costModelsWizardSourceErrorDesc',
-  },
-  costModelsWizardSourceErrorTitle: {
-    defaultMessage: 'This step is temporarily unavailable',
-    description: 'This step is temporarily unavailable',
-    id: 'costModelsWizardSourceErrorTitle',
-  },
   costModelsWizardSourceSubtitle: {
     defaultMessage:
       'Select one or more integrations to this cost model. You can skip this step and assign the cost model to a integration at a later time. An integration will be unavailable for selection if a cost model is already assigned to it.',
     description:
       'Select one or more integrations to this cost model. You can skip this step and assign the cost model to a integration at a later time. An integration will be unavailable for selection if a cost model is already assigned to it.',
     id: 'costModelsWizardSourceSubtitle',
-  },
-  costModelsWizardSourceTableAriaLabel: {
-    defaultMessage: 'Assign integrations to cost model table',
-    description: 'Assign integrations to cost model table',
-    id: 'costModelsWizardSourceTableAriaLabel',
-  },
-  costModelsWizardSourceTableCostModel: {
-    defaultMessage: 'Cost model assigned',
-    description: 'Cost model assigned',
-    id: 'costModelsWizardSourceTableCostModel',
-  },
-  costModelsWizardSourceTableDefaultCostModel: {
-    defaultMessage: 'Default cost model',
-    description: 'Default cost model',
-    id: 'costModelsWizardSourceTableDefaultCostModel',
   },
   costModelsWizardSourceTitle: {
     defaultMessage: 'Assign integrations to the cost model (optional)',
@@ -1132,11 +975,6 @@ export default defineMessages({
     defaultMessage: 'Assign an integration to the cost model',
     description: 'Assign an integration to the cost model',
     id: 'costModelsWizardStepsSources',
-  },
-  costModelsWizardSubTitleTable: {
-    defaultMessage: 'The following is a list of rates you have set so far for this price list.',
-    description: 'The following is a list of rates you have set so far for this price list.',
-    id: 'costModelsWizardSubTitleTable',
   },
   costModelsWizardWarningSources: {
     defaultMessage: 'Cannot assign cost model to an integration that is already assigned to another one',
@@ -1262,11 +1100,6 @@ export default defineMessages({
     defaultMessage: 'Create a price list',
     description: 'Create a price list',
     id: 'createPriceList',
-  },
-  createRate: {
-    defaultMessage: 'Create rate',
-    description: 'Create rate',
-    id: 'createRate',
   },
   createTagMapping: {
     defaultMessage: 'Create tag mapping',
@@ -2259,141 +2092,6 @@ export default defineMessages({
     description: 'Distribution type description',
     id: 'distributionTypeDesc',
   },
-  docsAccomplish: {
-    defaultMessage: 'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-whatis',
-    description: 'What can you accomplish with cost management?',
-    id: 'docsAccomplish',
-  },
-  docsCostCategory: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_categories',
-    description: 'Configuring Amazon Web Services cost categories in cost management',
-    id: 'docsCostCategory',
-  },
-  docsCostManagement: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-manage_resources_and_costs',
-    description: 'Introduction to cost management',
-    id: 'docsCostManagement',
-  },
-  docsCostModelTerminology: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/discover-cost_management_workflow',
-    description: 'Cost model terminology',
-    id: 'docsCostModelTerminology',
-  },
-  docsCostModels: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up',
-    description: 'Setting up a cost model',
-    id: 'docsCostModels',
-  },
-  docsCostModelsDistribution: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-understanding_cost_distribution',
-    description: 'Distributing costs',
-    id: 'docsCostModelsDistribution',
-  },
-  docsCostModelsGpu: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrating_os',
-    description: 'Read more about GPUs by reviewing our documentation',
-    id: 'docsCostModelsGpu',
-  },
-  docsCostModelsMarkup: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up',
-    description: 'Applying a markup or discount to cloud integrations',
-    id: 'docsCostModelsMarkup',
-  },
-  docsCostModelsOcp: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-cost_mod_setting_up#creating-an-ocp-cost-model',
-    description: 'Creating a cost model for an OpenShift Container Platform cluster',
-    id: 'docsCostModelsOcp',
-  },
-  docsIntegrations: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_your_data_with_cost_management',
-    description: 'Setting up integrations',
-    id: 'docsIntegrations',
-  },
-  docsIntegrationsAws: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_amazon_web_services_data_with_cost_management',
-    description: 'Integrating Amazon Web Services (AWS) data into cost management',
-    id: 'docsIntegrationsAws',
-  },
-  docsIntegrationsAzure: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-azure_integration',
-    description: 'Integrating Microsoft Azure data into cost management',
-    id: 'docsIntegrationsAzure',
-  },
-  docsIntegrationsGcp: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-integrate_google_cloud_data_with_cost_management',
-    description: 'Integrating Google Cloud data into cost management',
-    id: 'docsIntegrationsGcp',
-  },
-  docsKokuMetricsOperator: {
-    defaultMessage: 'https://github.com/project-koku/koku-metrics-operator',
-    description: 'Koku Metrics Operator',
-    id: 'docsKokuMetricsOperator',
-  },
-  docsMetricsOperator: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-install_cost_operator',
-    description: 'Installing the cost operator by using OperatorHub',
-    id: 'docsMetricsOperator',
-  },
-  docsOcpCli: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-cost_operator_cli_install',
-    description: 'Optional: Installing the cost management operator by using the CLI',
-    id: 'docsOcpCli',
-  },
-  docsPlatformProjects: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-adding_openshift_projects',
-    description: 'Adding OpenShift projects',
-    id: 'docsPlatformProjects',
-  },
-  docsPriceList: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-calculate_resource_usage_costs_with_price_lists',
-    description: 'Adding a price list',
-    id: 'docsPriceList',
-  },
-  docsReleases: {
-    defaultMessage: 'https://github.com/project-koku/koku/releases',
-    description: 'Releases',
-    id: 'docsReleases',
-  },
-  docsTagMapping: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-con_allocate_costs_to_business_units',
-    description: 'Managing cost data using tagging',
-    id: 'docsTagMapping',
-  },
-  docsTags: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-planning_tagging_strategy',
-    description: 'Configuring tags and labels in cost management',
-    id: 'docsTags',
-  },
-  docsTroubleshooting: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/integrate-verifying_cost_operator',
-    description: 'Troubleshooting issues with your Cost Management Operator',
-    id: 'docsTroubleshooting',
-  },
-  docsUsingCostModels: {
-    defaultMessage:
-      'https://docs.redhat.com/en/documentation/cost_management_service/1-latest/configure-analyze_your_usage',
-    description: 'Using cost models',
-    id: 'docsUsingCostModels',
-  },
   documentation: {
     defaultMessage: 'Documentation',
     description: 'What can you accomplish with cost management?',
@@ -2448,11 +2146,6 @@ export default defineMessages({
     defaultMessage: 'Edit price list details',
     description: 'Edit price list details',
     id: 'editPriceListTitle',
-  },
-  emptyFilterSourceStateSubtitle: {
-    defaultMessage: 'Sorry, no source with the given filter was found.',
-    description: 'Sorry, no source with the given filter was found.',
-    id: 'emptyFilterSourceStateSubtitle',
   },
   emptyFilterStateSubtitle: {
     defaultMessage: 'Sorry, no data with the given filter was found.',
@@ -2558,13 +2251,6 @@ export default defineMessages({
     defaultMessage: 'Currency pair',
     description: 'Currency pair',
     id: 'exchangeRateCurrencyPair',
-  },
-  exchangeRateCurrencyPairDesc: {
-    defaultMessage:
-      'If a code is not yet on in the Currencies tab, it is turned on when you save, so this custom window and the daily reference can both work for that path over time.',
-    description:
-      'If a code is not yet on in the Currencies tab, it is turned on when you save, so this custom window and the daily reference can both work for that path over time.',
-    id: 'exchangeRateCurrencyPairDesc',
   },
   exchangeRateDesc: {
     defaultMessage:
@@ -3358,11 +3044,6 @@ export default defineMessages({
     description: 'Koku metrics operator',
     id: 'kokuMetricsOperator',
   },
-  lastProcessed: {
-    defaultMessage: 'Last processed',
-    description: 'Last processed',
-    id: 'lastProcessed',
-  },
   lastUpdated: {
     defaultMessage: 'Last updated',
     description: 'Last updated',
@@ -3449,11 +3130,6 @@ export default defineMessages({
     description: 'Measurement',
     id: 'measurement',
   },
-  measurementPlaceholder: {
-    defaultMessage: 'Filter by measurements',
-    description: 'Filter by measurements',
-    id: 'measurementPlaceholder',
-  },
   measurementValues: {
     defaultMessage:
       '{value, select, ' +
@@ -3510,16 +3186,12 @@ export default defineMessages({
     description: 'Metric',
     id: 'metric',
   },
-  metricPlaceholder: {
-    defaultMessage: 'Filter by metrics',
-    description: 'Filter by metrics',
-    id: 'metricPlaceholder',
-  },
   metricValues: {
     defaultMessage:
       '{value, select, ' +
       'cpu {CPU} ' +
       'cluster {Cluster} ' +
+      'gpu {GPU} ' +
       'memory {Memory} ' +
       'project {Project} ' +
       'node {Node} ' +
@@ -3598,11 +3270,6 @@ export default defineMessages({
     defaultMessage: 'New version available',
     description: 'New version available',
     id: 'newVersionAvailable',
-  },
-  next: {
-    defaultMessage: 'next',
-    description: 'next',
-    id: 'next',
   },
   no: {
     defaultMessage: 'No',
@@ -4170,18 +3837,6 @@ export default defineMessages({
     description: 'You must unassign any price lists before you can edit this currency.',
     id: 'priceListCurrencyUnassign',
   },
-  priceListDeleteRate: {
-    defaultMessage: 'Delete rate',
-    description: 'Delete rate',
-    id: 'priceListDeleteRate',
-  },
-  priceListDeleteRateDesc: {
-    defaultMessage:
-      '{count, plural, one {This action will remove {metric} rate from {costModel}} other {This action will remove {metric} rate from {costModel}, which is assigned to the following integrations:}}',
-    description:
-      'This action will remove {metric} rate from {costModel}, which is assigned to the following integrations:',
-    id: 'priceListDeleteRateDesc',
-  },
   priceListDragRowsDesc: {
     defaultMessage: 'Drag rows to set priority. Save ordering to apply or Cancel to discard changes.',
     description: 'Drag rows to set priority. Save ordering to apply or Cancel to discard changes.',
@@ -4257,11 +3912,6 @@ export default defineMessages({
     defaultMessage: 'No rates are set',
     description: 'No rates are set',
     id: 'priceListEmptyRate',
-  },
-  priceListEmptyRateDesc: {
-    defaultMessage: 'To add rates to the price list, click on the "Add rate" button above.',
-    description: 'To add rates to the price list, click on the "Add rate" button above.',
-    id: 'priceListEmptyRateDesc',
   },
   priceListEmptyRates: {
     defaultMessage: 'No rates added yet',
@@ -4536,11 +4186,6 @@ export default defineMessages({
     description: 'Red Hat integration',
     id: 'redHatIntegration',
   },
-  redHatStatusUrl: {
-    defaultMessage: 'https://status.redhat.com',
-    description: 'Red Hat status url for cloud services',
-    id: 'redHatStatusUrl',
-  },
   releaseNotes: {
     defaultMessage: 'Release notes',
     description: 'Release notes',
@@ -4630,11 +4275,6 @@ export default defineMessages({
     defaultMessage: 'Select projects to add or remove',
     description: 'Select projects to add or remove',
     id: 'selectProjects',
-  },
-  selectRow: {
-    defaultMessage: 'Select row {value}',
-    description: 'Select row {value}',
-    id: 'selectRow',
   },
   selectTags: {
     defaultMessage: 'Select tags to enable or disable',
@@ -5145,16 +4785,6 @@ export default defineMessages({
     description: 'Select page ({value} items)',
     id: 'toolBarBulkSelectPage',
   },
-  toolBarPriceListMeasurementPlaceHolder: {
-    defaultMessage: 'Filter by measurements',
-    description: 'Filter by measurements',
-    id: 'toolBarPriceListMeasurementPlaceHolder',
-  },
-  toolBarPriceListMetricPlaceHolder: {
-    defaultMessage: 'Filter by metrics',
-    description: 'Filter by metrics',
-    id: 'toolBarPriceListMetricPlaceHolder',
-  },
   totalCost: {
     defaultMessage: 'Total cost',
     description: 'Total cost',
@@ -5371,3 +5001,8 @@ export default defineMessages({
     id: 'yes',
   },
 });
+
+export default {
+  ...messages,
+  ...docMessages,
+};

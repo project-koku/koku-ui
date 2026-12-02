@@ -52,7 +52,7 @@ const NoProviders = () => {
           <div style={styles.cardBodyItem}>
             <Button
               component="a"
-              href={intl.formatMessage(messages.docsIntegrations)}
+              href={intl.formatMessage(messages.doc_integrations)}
               rel="noreferrer"
               target="_blank"
               variant="secondary"
@@ -65,17 +65,17 @@ const NoProviders = () => {
               {intl.formatMessage(messages.noProvidersCloudIntegrationHelpDesc)}
               <List style={styles.cardBodyItem}>
                 <ListItem>
-                  <a href={intl.formatMessage(messages.docsIntegrationsAws)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_integrationsAws)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.noProvidersCloudIntegrationHelpAws)}
                   </a>
                 </ListItem>
                 <ListItem>
-                  <a href={intl.formatMessage(messages.docsIntegrationsGcp)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_integrationsGcp)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.noProvidersCloudIntegrationHelpGcp)}
                   </a>
                 </ListItem>
                 <ListItem>
-                  <a href={intl.formatMessage(messages.docsIntegrationsAzure)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_integrationsAzure)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.noProvidersCloudIntegrationHelpAzure)}
                   </a>
                 </ListItem>
@@ -101,7 +101,7 @@ const NoProviders = () => {
         <div style={styles.headerLink}>
           <Button
             component="a"
-            href={intl.formatMessage(messages.docsCostManagement)}
+            href={intl.formatMessage(messages.doc_costManagement)}
             icon={<ExternalLinkAltIcon />}
             iconPosition="end"
             rel="noreferrer"
@@ -141,7 +141,7 @@ const NoProviders = () => {
           <div style={styles.cardBodyItem}>
             <Button
               component="a"
-              href={intl.formatMessage(messages.docsMetricsOperator)}
+              href={intl.formatMessage(messages.doc_metricsOperator)}
               rel="noreferrer"
               target="_blank"
               variant="secondary"
@@ -153,7 +153,7 @@ const NoProviders = () => {
             {intl.formatMessage(messages.noProvidersOcpCli, {
               cli: <b>{intl.formatMessage(messages.ocpCli)}</b>,
               link: (
-                <a href={intl.formatMessage(messages.docsOcpCli)} rel="noreferrer" target="_blank">
+                <a href={intl.formatMessage(messages.doc_ocpCli)} rel="noreferrer" target="_blank">
                   {intl.formatMessage(messages.noProvidersOcpCliLink)}
                 </a>
               ),
@@ -180,7 +180,7 @@ const NoProviders = () => {
                 <DataListCell key="accomplish3" style={styles.recommendedCol3}>
                   <Button
                     component="a"
-                    href={intl.formatMessage(messages.docsAccomplish)}
+                    href={intl.formatMessage(messages.doc_accomplish)}
                     icon={<ExternalLinkAltIcon />}
                     iconPosition="end"
                     rel="noreferrer"
@@ -205,7 +205,7 @@ const NoProviders = () => {
                 <DataListCell key="koku3" style={styles.recommendedCol3}>
                   <Button
                     component="a"
-                    href={intl.formatMessage(messages.docsKokuMetricsOperator)}
+                    href={intl.formatMessage(messages.doc_kokuMetricsOperator)}
                     icon={<ExternalLinkAltIcon />}
                     iconPosition="end"
                     rel="noreferrer"
@@ -232,7 +232,7 @@ const NoProviders = () => {
                 <DataListCell key="releases3" style={styles.recommendedCol3}>
                   <Button
                     component="a"
-                    href={intl.formatMessage(messages.docsReleases)}
+                    href={intl.formatMessage(messages.doc_releases)}
                     icon={<ExternalLinkAltIcon />}
                     iconPosition="end"
                     rel="noreferrer"
@@ -255,7 +255,7 @@ const NoProviders = () => {
       <Card style={styles.troubleshooting}>
         <CardBody style={styles.troubleshootingDesc}>
           {intl.formatMessage(messages.noProvidersTroubleshooting)}
-          <a href={intl.formatMessage(messages.docsTroubleshooting)} rel="noreferrer" target="_blank">
+          <a href={intl.formatMessage(messages.doc_troubleshooting)} rel="noreferrer" target="_blank">
             {intl.formatMessage(messages.learnMore)}
           </a>
         </CardBody>

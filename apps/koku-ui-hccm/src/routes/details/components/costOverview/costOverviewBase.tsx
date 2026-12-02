@@ -120,7 +120,7 @@ class CostOverviewsBase extends React.Component<CostOverviewProps, any> {
                   <p style={styles.infoTitle}>{intl.formatMessage(messages.workerUnallocated)}</p>
                   <p>{intl.formatMessage(messages.workerUnallocatedDesc)}</p>
                   <br />
-                  <a href={intl.formatMessage(messages.docsCostModelTerminology)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_costModelTerminology)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.learnMore)}
                   </a>
                 </>
@@ -165,7 +165,7 @@ class CostOverviewsBase extends React.Component<CostOverviewProps, any> {
                   <p style={styles.infoTitle}>{intl.formatMessage(messages.markupTitle)}</p>
                   <p>{intl.formatMessage(messages.markupDesc)}</p>
                   <br />
-                  <a href={intl.formatMessage(messages.docsCostModelTerminology)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_costModelTerminology)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.learnMore)}
                   </a>
                 </>
@@ -211,7 +211,7 @@ class CostOverviewsBase extends React.Component<CostOverviewProps, any> {
                   <p style={styles.infoTitle}>{intl.formatMessage(messages.workerUnallocated)}</p>
                   <p>{intl.formatMessage(messages.workerUnallocatedDesc)}</p>
                   <br />
-                  <a href={intl.formatMessage(messages.docsCostModelTerminology)} rel="noreferrer" target="_blank">
+                  <a href={intl.formatMessage(messages.doc_costModelTerminology)} rel="noreferrer" target="_blank">
                     {intl.formatMessage(messages.learnMore)}
                   </a>
                 </>

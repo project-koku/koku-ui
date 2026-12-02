@@ -225,7 +225,7 @@ const Tags: React.FC<TagsProps> = ({ canWrite }) => {
       {intl.formatMessage(messages.tagDesc, {
         count: enabledTagsLimit,
         learnMore: (
-          <a href={intl.formatMessage(messages.docsTags)} rel="noreferrer" target="_blank">
+          <a href={intl.formatMessage(messages.doc_tags)} rel="noreferrer" target="_blank">
             {intl.formatMessage(messages.learnMore)}
           </a>
         ),

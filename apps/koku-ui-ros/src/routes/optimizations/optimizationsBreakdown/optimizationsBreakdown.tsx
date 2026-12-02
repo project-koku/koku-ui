@@ -20,7 +20,7 @@ import type { RootState } from 'store';
 import { FetchStatus } from 'store/common';
 import { rosActions, rosSelectors } from 'store/ros';
 import { Interval, OptimizationType } from 'utils/commonTypes';
-import { getNotifications } from 'utils/notifications';
+import { getNotificationMessage, getNotifications } from 'utils/notifications';
 import { breadcrumbLabelKey, breadcrumbPathKey } from 'utils/props';
 import { getRecommendationTerm } from 'utils/recomendations';
 
@@ -92,7 +92,7 @@ const OptimizationsBreakdown: React.FC<OptimizationsBreakdownProps> = ({ linkSta
         <Alert isInline variant="warning" title={intl.formatMessage(messages.notificationsAlertTitle)}>
           <List>
             {notifications?.map((notification, index) => (
-              <ListItem key={index}>{notification.message}</ListItem>
+              <ListItem key={index}>{getNotificationMessage(intl, notification)}</ListItem>
             ))}
           </List>
         </Alert>

@@ -47,7 +47,7 @@ const NoCostModelState: React.FC<NoCostModelStateOwnProps> = ({ canWrite, isDisa
           <Button isAriaDisabled={!canWrite || isDisabled} onClick={handleOnCreate} variant={ButtonVariant.primary}>
             {intl.formatMessage(messages.costModelsWizardCreateCostModel)}
           </Button>
-          <a href={intl.formatMessage(messages.docsCostModels)} rel="noreferrer" target="_blank">
+          <a href={intl.formatMessage(messages.doc_costModels)} rel="noreferrer" target="_blank">
             {intl.formatMessage(messages.costModelsEmptyStateLearnMore)}
           </a>
         </>

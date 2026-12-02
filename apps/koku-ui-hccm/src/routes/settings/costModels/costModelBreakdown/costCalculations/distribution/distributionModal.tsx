@@ -151,7 +151,7 @@ const DistributionModal: React.FC<DistributionModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose} variant={ModalVariant.medium}>
       <ModalHeader
         description={
-          <a href={intl.formatMessage(messages.docsCostModelsDistribution)} rel="noreferrer" target="_blank">
+          <a href={intl.formatMessage(messages.doc_costModelsDistribution)} rel="noreferrer" target="_blank">
             {intl.formatMessage(messages.learnMore)}
           </a>
         }

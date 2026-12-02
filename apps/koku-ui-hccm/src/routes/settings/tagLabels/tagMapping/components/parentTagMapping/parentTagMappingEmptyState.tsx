@@ -33,7 +33,7 @@ const ParentTagMappingEmptyState: React.FC<ParentTagMappingEmptyStateProps> = ({
       <EmptyStateBody>
         {intl.formatMessage(messages.tagMappingWizardSuccessDesc, {
           learnMore: (
-            <a href={intl.formatMessage(messages.docsTagMapping)} rel="noreferrer" target="_blank">
+            <a href={intl.formatMessage(messages.doc_tagMapping)} rel="noreferrer" target="_blank">
               {intl.formatMessage(messages.learnMore)}
             </a>
           ),

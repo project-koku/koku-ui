@@ -220,7 +220,7 @@ const CostCategory: React.FC<CostCategoryProps> = ({ canWrite }) => {
       <CardBody>
         {intl.formatMessage(messages.costCategoryDesc, {
           learnMore: (
-            <a href={intl.formatMessage(messages.docsCostCategory)} rel="noreferrer" target="_blank">
+            <a href={intl.formatMessage(messages.doc_costCategory)} rel="noreferrer" target="_blank">
               {intl.formatMessage(messages.learnMore)}
             </a>
           ),

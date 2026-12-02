@@ -159,7 +159,7 @@ const CostModel: React.FC<CostModelProps> = ({ canWrite }) => {
           <CardBody>
             {intl.formatMessage(messages.costModelsDesc, {
               learnMore: (
-                <a href={intl.formatMessage(messages.docsUsingCostModels)} rel="noreferrer" target="_blank">
+                <a href={intl.formatMessage(messages.doc_usingCostModels)} rel="noreferrer" target="_blank">
                   {intl.formatMessage(messages.learnMore)}
                 </a>
               ),

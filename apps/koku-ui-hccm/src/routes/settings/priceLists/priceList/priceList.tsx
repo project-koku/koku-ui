@@ -70,7 +70,7 @@ const PriceList: React.FC<PriceListProps> = ({ canWrite }) => {
       <CardBody>
         {intl.formatMessage(messages.priceListDesc, {
           learnMore: (
-            <a href={intl.formatMessage(messages.docsPriceList)} rel="noreferrer" target="_blank">
+            <a href={intl.formatMessage(messages.doc_priceList)} rel="noreferrer" target="_blank">
               {intl.formatMessage(messages.learnMore)}
             </a>
           ),

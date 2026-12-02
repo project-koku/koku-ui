@@ -177,7 +177,7 @@ const Rate: React.FC<RateProps> = ({ canWrite, onAdd, onEdit, onDelete }) => {
           <CardBody>
             {intl.formatMessage(messages.priceListDesc, {
               learnMore: (
-                <a href={intl.formatMessage(messages.docsPriceList)} rel="noreferrer" target="_blank">
+                <a href={intl.formatMessage(messages.doc_priceList)} rel="noreferrer" target="_blank">
                   {intl.formatMessage(messages.learnMore)}
                 </a>
               ),
