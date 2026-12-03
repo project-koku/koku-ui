@@ -7,8 +7,7 @@ on:
     tags:
       - 'onprem-*'
 env:
-  QUAY_ORG: quay.io/insights-onprem
-  QUAY_UI_REPO: koku-ui-onprem
+  QUAY_UI_IMAGE: quay.io/insights-onprem/koku-ui-onprem
 
 jobs:
   generate-tags:
@@ -29,14 +28,21 @@ jobs:
             image_tags=( ${{ github.ref_name }} )
             image_tags=${image_tags#v} # remove the leading v prefix for version
 
-            echo "image_tags=${image_tags[@]}" >> $GITHUB_OUTPUT
-            echo "image_tags=${image_tags[@]}"
-
           else
-            image_tags=( ${GITHUB_SHA} latest ${version} )
-            echo "image_tags=${image_tags[@]}" >> $GITHUB_OUTPUT
-            echo "image_tags=${image_tags[@]}"
+            image_tags=( ${GITHUB_SHA} latest )
           fi
+
+          {
+            echo 'image_tags<<EOF'
+            for image_tag in "${image_tags[@]}"; do
+              echo "${QUAY_UI_IMAGE}:${image_tag}"
+            done
+            echo EOF
+          } >> $GITHUB_OUTPUT
+
+          for image_tag in "${image_tags[@]}"; do
+            echo "${QUAY_UI_IMAGE}:${image_tag}"
+          done
 
   publish-onprem-ui:
     runs-on: ubuntu-latest
@@ -46,11 +52,26 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Build
-        id: build
-        uses: redhat-actions/buildah-build@v2
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Quay.io
+        uses: docker/login-action@v3
         with:
-          image: ${{ env.QUAY_UI_REPO }}
+          registry: quay.io
+          username: ${{ secrets.QUAY_INSIGHTS_ONPREM_ROBOT_USERNAME }}
+          password: ${{ secrets.QUAY_INSIGHTS_ONPREM_ROBOT_PASSWORD }}
+
+      - name: Build and push multi-arch image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/koku-ui-onprem/Containerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
           tags: ${{ needs.generate-tags.outputs.image_tags }}
           labels: |
             org.insights-onprem.koku-ui-onprem.github.repository=${{ github.repository }}
@@ -58,17 +79,7 @@ jobs:
             org.insights-onprem.koku-ui-onprem.github.run_id=${{ github.run_id }}
             org.insights-onprem.koku-ui-onprem.github.sha=${{ github.sha }}
             org.insights-onprem.koku-ui-onprem.github.ref_name=${{ github.ref_name }}
-          extra-args: |
-            --ulimit nofile=10000:10000
-          containerfiles: apps/koku-ui-onprem/Containerfile
-          context: .
-
-      - name: Push to Quay.io
-        id: push
-        uses: redhat-actions/push-to-registry@v2.7
-        with:
-          image: ${{ steps.build.outputs.image }}
-          tags: ${{ needs.generate-tags.outputs.image_tags }}
-          registry: ${{ env.QUAY_ORG }}
-          username: ${{ secrets.QUAY_INSIGHTS_ONPREM_ROBOT_USERNAME }}
-          password: ${{ secrets.QUAY_INSIGHTS_ONPREM_ROBOT_PASSWORD }}
+          build-args: |
+            IMAGE_NAME=costmanagement/costmanagement-ui-rhel10
+            VERSION=1
+          ulimit: nofile=10000:10000
