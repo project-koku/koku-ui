@@ -270,8 +270,6 @@ spec:
         value: $(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)
       - name: PREFETCH_ARTIFACT
         value: $(tasks.prefetch-dependencies.results.PREFETCH_ARTIFACT)
-      - name: PLATFORM
-        value: $(params.PLATFORM)
       - name: IMAGE_APPEND_PLATFORM
         value: "true"
       runAfter:
@@ -293,7 +291,7 @@ spec:
         value: $(params.build-image-index)
       - name: IMAGES
         value:
-        - $(tasks.build-images.results.IMAGE_URL[*])@$(tasks.build-images.results.IMAGE_DIGEST[*])
+        - $(tasks.build-images.results.IMAGE_REF[*])
       - name: BUILDAH_FORMAT
         value: $(params.buildah-format)
       runAfter:
