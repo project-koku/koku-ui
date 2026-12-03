@@ -1,31 +1,25 @@
-import React, { createContext, useMemo } from 'react';
+import React, { useMemo } from 'react';
 
-import type { NotificationStore } from './state';
+import NotificationPortal from './NotificationPortal';
+import { NotificationContext } from './NotificationsContext';
+import { createStore, type NotificationStore } from './state';
 
-export interface NotificationContextValue {
-  addNotification: NotificationStore['addNotification'];
-  clearNotifications: NotificationStore['clearNotifications'];
-}
-
-export const NotificationContext = createContext<NotificationContextValue>({
-  addNotification: () => {},
-  clearNotifications: () => {},
-});
+export { NotificationContext } from './NotificationsContext';
+export type { NotificationContextValue } from './NotificationsContext';
 
 interface NotificationsProviderProps {
-  store: NotificationStore;
+  store?: NotificationStore;
 }
 
 const NotificationsProvider: React.FC<React.PropsWithChildren<NotificationsProviderProps>> = ({ children, store }) => {
-  const value = useMemo(
-    () => ({
-      addNotification: store.addNotification.bind(store),
-      clearNotifications: store.clearNotifications.bind(store),
-    }),
-    [store]
-  );
+  const value = useMemo(() => store ?? createStore(), [store]);
 
-  return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;
+  return (
+    <NotificationContext.Provider value={value}>
+      <NotificationPortal />
+      {children}
+    </NotificationContext.Provider>
+  );
 };
 
 export default NotificationsProvider;
