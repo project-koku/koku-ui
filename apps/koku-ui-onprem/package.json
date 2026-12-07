@@ -51,7 +51,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "css-minimizer-webpack-plugin": "^8.0.0",
-    "cypress": "^16.4.0",
+    "cypress": "^16.5.0",
     "pac-proxy-agent": "^9.1.1",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.1",
