@@ -36,7 +36,7 @@ Dependency update:
 
 Do this **before** any dependency edits. Base branch is `upstream/main` (fallback: `origin/main` if `upstream` is missing).
 
-1. Record the current branch name and the active GitHub CLI user (`gh auth status` — the account with `Active account: true`).
+1. Record the current branch name, the active GitHub CLI user (`gh auth status` — the account with `Active account: true`), and **`BASE_SHA`** (`git rev-parse upstream/main` after fetch — the main tip this run is based on). Step 10 compares against `BASE_SHA` before publishing.
 2. If the working tree is dirty (`git status --porcelain` non-empty):
    - **Warn the user** that the worktree has uncommitted changes.
    - **Exit the skill** — do not stash, reset, or continue.
@@ -48,6 +48,7 @@ Do this **before** any dependency edits. Base branch is `upstream/main` (fallbac
 
 ```bash
 git checkout -B dependencies upstream/main
+BASE_SHA=$(git rev-parse HEAD)  # record for Step 10
 ```
 
 (Use `origin/main` if there is no `upstream`.)
@@ -189,41 +190,80 @@ After both smoke checks are confirmed or skipped:
 5. If they answer **Y**: publish the dependency update artifacts **as commits authored by `koku-ui-bot`**, then open the PR. Do **not** include unrelated files.
 
    **Critical — commits must be authored by `koku-ui-bot`, not the human.**  
-   Org rulesets with `require_last_push_approval` ignore approvals from the commit author. Local `git commit` + SSH/HTTPS push still leave the human as author, so their approval will not count. Also do **not** force-reset `dependencies` to equal `main` while a PR is open (GitHub may auto-mark that PR merged with an empty diff).
+   Org rulesets with `require_last_push_approval` ignore approvals from the commit author. Local `git commit` + SSH/HTTPS push still leave the human as author, so their approval will not count. Never force-reset `dependencies` to `main` when the tip has diverged or an open PR would become empty (GitHub may auto-mark that PR merged).
 
    Use GraphQL `createCommitOnBranch` while authenticated as `koku-ui-bot` (GitHub signs these as `web-flow`). Typical flow:
 
 ```bash
 PREV_GH_USER="<active user recorded in Step 0>"
+BASE_SHA="<main tip recorded in Step 0>"
+REPO="project-koku/koku-ui"
+
 gh auth switch --user koku-ui-bot
+ACTIVE=$(gh api user --jq .login)
+if [ "$ACTIVE" != "koku-ui-bot" ]; then
+  echo "Failed to switch to koku-ui-bot (active=$ACTIVE); aborting publish"
+  gh auth switch --user "$PREV_GH_USER" || true
+  exit 1
+fi
+trap 'gh auth switch --user '"$PREV_GH_USER" EXIT
 
-MAIN_SHA=$(gh api repos/project-koku/koku-ui/git/ref/heads/main --jq .object.sha)
+# main must not have advanced since Step 0 (avoids publishing stale package.json over newer main)
+MAIN_SHA=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+if [ "$MAIN_SHA" != "$BASE_SHA" ]; then
+  echo "main advanced since Step 0 ($BASE_SHA -> $MAIN_SHA); stop, refresh worktree from new main, re-verify, then retry publish"
+  exit 1
+fi
 
-# Ensure remote dependencies exists at main BEFORE opening a PR.
-# If updating an existing open PR tip, commit on top of the current head instead of
-# force-resetting to main (resetting head==base can auto-close/merge the PR empty).
-gh api -X PATCH repos/project-koku/koku-ui/git/refs/heads/dependencies \
-  -f sha="$MAIN_SHA" -F force=true
+# Ensure remote dependencies ref without discarding unexpected tip changes:
+# - missing  -> create at MAIN_SHA
+# - == main  -> OK (publish on top)
+# - otherwise -> STOP (do not force-reset / overwrite)
+if gh api "repos/$REPO/git/ref/heads/dependencies" >/dev/null 2>&1; then
+  DEP_SHA=$(gh api "repos/$REPO/git/ref/heads/dependencies" --jq .object.sha)
+  if [ "$DEP_SHA" != "$MAIN_SHA" ]; then
+    echo "remote dependencies tip ($DEP_SHA) != main ($MAIN_SHA); stop — do not overwrite"
+    exit 1
+  fi
+else
+  gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/dependencies -f sha="$MAIN_SHA"
+fi
 
-# Build createCommitOnBranch input (example). Include every file changed by the
-# dependency update (root + workspace package.json / lockfile paths as needed).
-# expectedHeadOid must be the current dependencies tip (MAIN_SHA right after reset).
-python3 <<'PY'
+# Build createCommitOnBranch from ALL dependency-related worktree changes vs BASE_SHA
+# (package.json/lockfiles plus any code/mock/snapshot fixes; include deletions).
+python3 <<PY
 import base64, json, pathlib, subprocess
-repo = "project-koku/koku-ui"
+repo = "$REPO"
+base = "$BASE_SHA"
 head = subprocess.check_output(
     ["gh", "api", f"repos/{repo}/git/ref/heads/dependencies", "--jq", ".object.sha"],
     text=True,
 ).strip()
-files = ["package.json", "package-lock.json"]  # add any other changed paths
-additions = [
-    {"path": p, "contents": base64.b64encode(pathlib.Path(p).read_bytes()).decode()}
-    for p in files
-]
+status = subprocess.check_output(["git", "diff", "--name-status", base], text=True)
+additions, deletions = [], []
+for line in status.splitlines():
+    if not line.strip():
+        continue
+    parts = line.split("\t")
+    code, path = parts[0], parts[-1]
+    if code.startswith("D"):
+        deletions.append(path)
+    else:
+        additions.append({
+            "path": path,
+            "contents": base64.b64encode(pathlib.Path(path).read_bytes()).decode(),
+        })
+if not additions and not deletions:
+    raise SystemExit("no changes to publish")
+file_changes = {}
+if additions:
+    file_changes["additions"] = additions
+if deletions:
+    file_changes["deletions"] = deletions
 payload = {
     "query": """
-      mutation($input: CreateCommitOnBranchInput!) {
-        createCommitOnBranch(input: $input) {
+      mutation(\$input: CreateCommitOnBranchInput!) {
+        createCommitOnBranch(input: \$input) {
           commit { oid }
         }
       }
@@ -238,14 +278,20 @@ payload = {
                 "headline": "<commit title>",
                 "body": "<commit body>",
             },
-            "fileChanges": {"additions": additions},
+            "fileChanges": file_changes,
             "expectedHeadOid": head,
         }
     },
 }
 pathlib.Path("/tmp/create-commit-on-branch.json").write_text(json.dumps(payload))
 PY
-gh api graphql --input /tmp/create-commit-on-branch.json
+
+# Publish; on failure do NOT reset the worktree (preserve local edits for retry)
+if ! gh api graphql --input /tmp/create-commit-on-branch.json \
+  -q '.data.createCommitOnBranch.commit.oid' | grep -qE '^[0-9a-f]{40}$'; then
+  echo "createCommitOnBranch failed; leaving local changes intact"
+  exit 1
+fi
 
 git fetch upstream dependencies
 git reset --hard upstream/dependencies
@@ -262,6 +308,7 @@ gh pr create --repo project-koku/koku-ui --base main --head dependencies --title
 EOF
 )"
 
+trap - EXIT
 gh auth switch --user "$PREV_GH_USER"
 ```
 
