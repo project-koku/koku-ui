@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
+import { useFlag } from '@unleash/proxy-client-react';
 import React from 'react';
 import { Provider } from 'react-redux';
-import { useUnleashClient } from '@unleash/proxy-client-react';
 
 import { createMockStoreCreator } from 'store/mockStore';
 import { featureToggleReducer, featureToggleSelectors, featureToggleStateKey } from 'store/featureToggle';
@@ -30,16 +30,13 @@ const wrapperFor =
   ({ children }: { children: React.ReactNode }) => <Provider store={store}>{children}</Provider>;
 
 describe('featureToggle hooks', () => {
-  const isEnabled = jest.fn();
-
   beforeEach(() => {
-    isEnabled.mockReset();
-    isEnabled.mockReturnValue(false);
-    (useUnleashClient as jest.Mock).mockReturnValue({ isEnabled });
+    (useFlag as jest.Mock).mockReset();
+    (useFlag as jest.Mock).mockReturnValue(false);
   });
 
   it('reports Unleash toggle state for each flag', () => {
-    isEnabled.mockImplementation((toggle: string) => toggle === FeatureToggleType.debug);
+    (useFlag as jest.Mock).mockImplementation((toggle: string) => toggle === FeatureToggleType.debug);
 
     const store = createUIStore();
     const { result } = renderHook(
@@ -52,13 +49,9 @@ describe('featureToggle hooks', () => {
 
     expect(result.current.debug).toBe(true);
     expect(result.current.namespace).toBe(false);
-    expect(isEnabled).toHaveBeenCalledWith(FeatureToggleType.debug);
-    expect(isEnabled).toHaveBeenCalledWith(FeatureToggleType.namespace);
   });
 
-  it('returns false when Unleash client is missing', () => {
-    (useUnleashClient as jest.Mock).mockReturnValue(undefined);
-
+  it('returns false when the flag is disabled', () => {
     const store = createUIStore();
     const { result } = renderHook(() => useIsDebugToggleEnabled(), {
       wrapper: wrapperFor(store),
@@ -68,7 +61,7 @@ describe('featureToggle hooks', () => {
   });
 
   it('dispatches Unleash toggle values into the store', async () => {
-    isEnabled.mockImplementation((toggle: string) => toggle === FeatureToggleType.namespace);
+    (useFlag as jest.Mock).mockImplementation((toggle: string) => toggle === FeatureToggleType.namespace);
 
     const store = createUIStore();
     renderHook(() => useFeatureToggle(), { wrapper: wrapperFor(store) });
@@ -80,7 +73,7 @@ describe('featureToggle hooks', () => {
   });
 
   it('logs identity when the debug toggle is enabled', async () => {
-    isEnabled.mockImplementation((toggle: string) => toggle === FeatureToggleType.debug);
+    (useFlag as jest.Mock).mockImplementation((toggle: string) => toggle === FeatureToggleType.debug);
     const logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
     const store = createUIStore();

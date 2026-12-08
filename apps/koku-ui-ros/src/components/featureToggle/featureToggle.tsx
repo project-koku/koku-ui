@@ -1,5 +1,5 @@
 import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome';
-import { useUnleashClient } from '@unleash/proxy-client-react';
+import { useFlag } from '@unleash/proxy-client-react';
 import { useLayoutEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { featureToggleActions } from 'store/featureToggle';
@@ -7,8 +7,7 @@ import { featureToggleActions } from 'store/featureToggle';
 import { FeatureToggleType } from './featureToggleType';
 
 const useIsToggleEnabled = (toggle: FeatureToggleType) => {
-  const client = useUnleashClient();
-  return client?.isEnabled?.(toggle) ?? false;
+  return useFlag(toggle);
 };
 
 export const useIsDebugToggleEnabled = () => {
