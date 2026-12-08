@@ -186,16 +186,69 @@ After both smoke checks are confirmed or skipped:
 
    **Do you want me to create the PR as koku-ui-bot? (Y/N)**
 4. If they answer **Y** and there are no dependency-related changes to commit, skip the PR and say so.
-5. If they answer **Y**: commit only dependency update artifacts and fixes from this run (e.g. `package.json`, lockfile, code fixes). Do **not** include unrelated files. Follow the repo commit-message style; focus on why.
-6. Push and open the PR **as `koku-ui-bot`**, then restore the previous GitHub CLI user:
+5. If they answer **Y**: publish the dependency update artifacts **as commits authored by `koku-ui-bot`**, then open the PR. Do **not** include unrelated files.
+
+   **Critical — commits must be authored by `koku-ui-bot`, not the human.**  
+   Org rulesets with `require_last_push_approval` ignore approvals from the commit author. Local `git commit` + SSH/HTTPS push still leave the human as author, so their approval will not count. Also do **not** force-reset `dependencies` to equal `main` while a PR is open (GitHub may auto-mark that PR merged with an empty diff).
+
+   Use GraphQL `createCommitOnBranch` while authenticated as `koku-ui-bot` (GitHub signs these as `web-flow`). Typical flow:
 
 ```bash
 PREV_GH_USER="<active user recorded in Step 0>"
 gh auth switch --user koku-ui-bot
 
-# Push to upstream (same-repo PR). Do NOT use origin/fork head — koku-ui-bot
-# cannot open a PR from another user's fork ("Fork collab ... without permission").
-git push -u upstream dependencies
+MAIN_SHA=$(gh api repos/project-koku/koku-ui/git/ref/heads/main --jq .object.sha)
+
+# Ensure remote dependencies exists at main BEFORE opening a PR.
+# If updating an existing open PR tip, commit on top of the current head instead of
+# force-resetting to main (resetting head==base can auto-close/merge the PR empty).
+gh api -X PATCH repos/project-koku/koku-ui/git/refs/heads/dependencies \
+  -f sha="$MAIN_SHA" -F force=true
+
+# Build createCommitOnBranch input (example). Include every file changed by the
+# dependency update (root + workspace package.json / lockfile paths as needed).
+# expectedHeadOid must be the current dependencies tip (MAIN_SHA right after reset).
+python3 <<'PY'
+import base64, json, pathlib, subprocess
+repo = "project-koku/koku-ui"
+head = subprocess.check_output(
+    ["gh", "api", f"repos/{repo}/git/ref/heads/dependencies", "--jq", ".object.sha"],
+    text=True,
+).strip()
+files = ["package.json", "package-lock.json"]  # add any other changed paths
+additions = [
+    {"path": p, "contents": base64.b64encode(pathlib.Path(p).read_bytes()).decode()}
+    for p in files
+]
+payload = {
+    "query": """
+      mutation($input: CreateCommitOnBranchInput!) {
+        createCommitOnBranch(input: $input) {
+          commit { oid }
+        }
+      }
+    """,
+    "variables": {
+        "input": {
+            "branch": {
+                "repositoryNameWithOwner": repo,
+                "branchName": "dependencies",
+            },
+            "message": {
+                "headline": "<commit title>",
+                "body": "<commit body>",
+            },
+            "fileChanges": {"additions": additions},
+            "expectedHeadOid": head,
+        }
+    },
+}
+pathlib.Path("/tmp/create-commit-on-branch.json").write_text(json.dumps(payload))
+PY
+gh api graphql --input /tmp/create-commit-on-branch.json
+
+git fetch upstream dependencies
+git reset --hard upstream/dependencies
 
 gh pr create --repo project-koku/koku-ui --base main --head dependencies --title "<title>" --body "$(cat <<'EOF'
 ## Summary
@@ -212,7 +265,15 @@ EOF
 gh auth switch --user "$PREV_GH_USER"
 ```
 
-Always switch back to `$PREV_GH_USER` even if push or `gh pr create` fails (use a `trap` or an explicit final switch). Return the PR URL in the summary.
+The skill PR / human workflow commits may be authored by the human; only the **dependency update commits published by this skill** must be authored by `koku-ui-bot`.
+
+Verify the tip commit shows `author: koku-ui-bot`, `committer: web-flow`, and `verified: true` before asking the user to approve.
+
+Always switch back to `$PREV_GH_USER` even if commit/PR creation fails (use a `trap` or an explicit final switch).
+
+**After a successful `gh pr create`, capture and surface the PR URL** (the command prints it; also available via `gh pr list --repo project-koku/koku-ui --head dependencies --json url -q '.[0].url'`). Include it in the summary under `### PR`, and **end your final message with this last line** (bold, clickable URL, nothing after it), for example:
+
+**PR: https://github.com/project-koku/koku-ui/pull/5908**
 
 ## Failure and pinning policy
 
@@ -267,7 +328,7 @@ End with a summary like:
 - [ ] gh user restored
 
 ### PR
-- <url>
+- https://github.com/project-koku/koku-ui/pull/NNNN
 
 ### Blockers / follow-ups
 - …
