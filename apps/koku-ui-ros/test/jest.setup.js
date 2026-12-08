@@ -31,6 +31,7 @@ jest.mock('@unleash/proxy-client-react', () => {
   return {
     __esModule: true,
     ...actual,
+    useFlag: jest.fn(() => false),
     useUnleashClient: jest.fn(() => testClient),
   };
 });

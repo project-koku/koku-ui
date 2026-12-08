@@ -1,5 +1,5 @@
 import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome';
-import { useUnleashClient } from '@unleash/proxy-client-react';
+import { useFlag } from '@unleash/proxy-client-react';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { FeatureToggleActions } from 'store/featureToggle';
@@ -11,8 +11,7 @@ export const isOnPremEnabled = process.env.KOKU_UI_ONPREM_ENABLED === 'true';
 export const isOnpremSourcesEnabled = process.env.KOKU_UI_ONPREM_SOURCES_ENABLED === 'true';
 
 const useIsToggleEnabled = (toggle: FeatureToggleType) => {
-  const client = useUnleashClient();
-  return client?.isEnabled?.(toggle) ?? false;
+  return useFlag(toggle);
 };
 
 export const useIsAwsEc2InstancesToggleEnabled = () => {
