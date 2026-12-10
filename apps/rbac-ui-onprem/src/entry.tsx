@@ -17,7 +17,7 @@ const fallback = (
 
 const OnpremIamEntry: React.FC = () => (
   <Suspense fallback={fallback}>
-    <Iam />
+    <Iam onPremServiceAccounts />
   </Suspense>
 );
 
