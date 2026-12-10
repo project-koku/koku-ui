@@ -16349,6 +16349,12 @@
         "value": ". You are viewing data for the previous month."
       }
     ],
+    "noData": [
+      {
+        "type": 0,
+        "value": "No data"
+      }
+    ],
     "noDataForDate": [
       {
         "type": 0,
