@@ -4,9 +4,12 @@ import React from 'react';
 import { IntlProvider } from 'react-intl';
 import { BrowserRouter } from 'react-router-dom';
 
+import { getLocale, ignoreDefaultMessageError } from '#/components/i18n';
 import { IAM_BASENAME, isIamPath } from '#/data/routes';
 import { scalprumConfig } from '#/data/scalprum';
 
+// eslint-disable-next-line no-restricted-imports
+import messages from '../../locales/data.json';
 import { AppLayout } from './AppLayout';
 import { IamProvider } from './IamContext';
 
@@ -58,8 +61,15 @@ const getBasename = (): string | undefined => {
 };
 
 export const App: React.FC = () => {
+  const locale = getLocale();
+
   return (
-    <IntlProvider defaultLocale="en" locale="en">
+    <IntlProvider
+      defaultLocale="en"
+      locale={locale}
+      messages={messages[locale] || messages.en}
+      onError={ignoreDefaultMessageError}
+    >
       <ScalprumProvider config={scalprumConfig} api={{}}>
         <FlagProvider>
           <BrowserRouter basename={getBasename()}>

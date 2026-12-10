@@ -1,0 +1,16 @@
+{
+  "en": {
+    "logout": [
+      {
+        "type": 0,
+        "value": "Logout"
+      }
+    ],
+    "myUserAccess": [
+      {
+        "type": 0,
+        "value": "My User Access"
+      }
+    ]
+  }
+}

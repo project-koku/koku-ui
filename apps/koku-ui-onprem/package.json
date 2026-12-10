@@ -15,6 +15,7 @@
     "build": "NODE_ENV=production npm run ts-webpack -- --mode=production",
     "check:dependencies": "ncu",
     "check:dependencies:update": "ncu -u",
+    "check:messages": "sh ../../scripts/i18n/unused-messages.sh",
     "clean": "rimraf dist",
     "start": "npm run ts-webpack -- serve --mode=development --color --progress",
     "start:prod": "NODE_ENV=production npm run ts-webpack -- serve --mode=production --color --progress",
@@ -26,8 +27,19 @@
     "test:cypress": "cypress run --config-file ./cypress/cypress.config.ts",
     "test:cypress:open": "cypress open --config-file ./cypress/cypress.config.ts",
     "test:cypress:live": "cypress run --config-file ./cypress/cypress.config.ts --config specPattern='cypress/e2e/live/**/*.cy.ts'",
+    "translations": "npm-run-all translations:extract translations:compile translations:compile:ast translations:datafile",
+    "translations:test": "npm-run-all translations:extract translations:compile translations:compile:ast 'translations:syncTranslations --locale fr' 'translations:syncTranslations --locale de' translations:datafile",
+    "translations:clean": "rm -f `/bin/ls -1 locales/*.json | /usr/bin/egrep -v 'data|translations'.json`",
+    "translations:extract": "npx formatjs extract src/locales/*.ts --out-file build/messages/src/Messages.json",
+    "translations:compile": "npx formatjs compile build/messages/src/Messages.json --out-file locales/translations.json",
+    "translations:compile:ast": "npx formatjs compile build/messages/src/Messages.json --out-file locales/en.json --ast",
+    "translations:datafile": "node ../../scripts/i18n/createDataJson.js",
+    "translations:syncTranslations": "node ../../scripts/i18n/syncTranslations.js",
     "ts-node": "ts-node -O '{\"module\":\"commonjs\"}'",
     "ts-webpack": "npm run ts-node -- ../../node_modules/.bin/webpack"
+  },
+  "scripts-info": {
+    "translations": "Update localization files with latest messages"
   },
   "dependencies": {
     "@patternfly/patternfly": "6.6.1",
