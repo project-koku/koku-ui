@@ -3281,6 +3281,11 @@ const messages = defineMessages({
     description: 'No data available for Jan 1-31. You are viewing data for the previous month.',
     id: 'noCurrentData',
   },
+  noData: {
+    defaultMessage: 'No data',
+    description: 'No data',
+    id: 'noData',
+  },
   noDataForDate: {
     defaultMessage: 'No data available for {dateRange}',
     description: 'No data available for Jan 1-31',

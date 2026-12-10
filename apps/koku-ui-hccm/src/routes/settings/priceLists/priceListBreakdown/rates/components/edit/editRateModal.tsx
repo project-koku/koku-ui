@@ -115,7 +115,7 @@ const EditRateModal: React.FC<EditRateModalProps> = ({
           onClick={() => contentRef.current?.save()}
           variant="primary"
         >
-          {intl.formatMessage(messages.priceListEditRate)}
+          {intl.formatMessage(messages.save)}
         </Button>
         <Button onClick={onClose} variant="link">
           {intl.formatMessage(messages.cancel)}
