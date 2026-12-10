@@ -73,8 +73,32 @@ export interface OcpReport extends Report {
   data: OcpReportData[];
 }
 
+// A node of the cost breakdown tree (`view=tree`): a price list rate's cost, or the sum of the rates below it.
+export interface CostBreakdownNode {
+  breakdown_category?: string;
+  children?: CostBreakdownNode[];
+  cost_model_rate_type?: string;
+  cost_value?: number;
+  custom_name?: string;
+  depth?: number;
+  distributed_cost?: number;
+  metric_type?: string;
+  parent_path?: string;
+  path: string;
+  top_category?: string;
+}
+
+export interface CostBreakdownData extends ReportData {
+  tree?: CostBreakdownNode;
+}
+
+export interface CostBreakdownReport extends Omit<Report, 'data'> {
+  data: CostBreakdownData[];
+}
+
 export const ReportTypePaths: Partial<Record<ReportType, string>> = {
   [ReportType.cost]: 'reports/openshift/costs/',
+  [ReportType.costBreakdown]: 'breakdown/openshift/cost/',
   [ReportType.cpu]: 'reports/openshift/compute/',
   [ReportType.gpu]: 'reports/openshift/gpu/',
   [ReportType.memory]: 'reports/openshift/memory/',

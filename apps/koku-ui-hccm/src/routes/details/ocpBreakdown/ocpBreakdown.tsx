@@ -37,6 +37,7 @@ import type { RouterComponentProps } from 'utils/router';
 import { withRouter } from 'utils/router';
 import { getCostDistribution, getCurrency } from 'utils/sessionStorage';
 
+import { CostDetails } from './costDetails';
 import { CostOverview } from './costOverview';
 import { HistoricalData } from './historicalData';
 import { OcpOptimizations } from './optimizations';
@@ -128,6 +129,16 @@ const mapStateToProps = createMapStateToProps<OcpBreakdownOwnProps, BreakdownSta
     dataDetailsComponent:
       groupBy === 'cluster' ? (
         <ProviderBreakdownModal clusterId={groupByValue} isOverallStatus providerType={ProviderType.ocp} />
+      ) : undefined,
+    costDetailsComponent:
+      ['cluster', 'node', 'project'].includes(groupBy) && groupByValue !== '*' ? (
+        <CostDetails
+          costDistribution={costDistribution}
+          currency={currency}
+          groupBy={groupBy}
+          groupByValue={groupByValue}
+          timeScopeValue={timeScopeValue}
+        />
       ) : undefined,
     costDistribution,
     costOverviewComponent: (
