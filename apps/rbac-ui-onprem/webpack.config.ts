@@ -131,6 +131,9 @@ const config: Configuration = {
     modules: [
       srcDir,
       rbacSrcDir,
+      // Relative entry keeps webpack's normal lookup for nested node_modules
+      // (for example frontend-components' own frontend-components-translations).
+      'node_modules',
       path.join(rbacPkgRoot, 'node_modules'),
       path.resolve(__dirname, '../../node_modules'),
     ],
@@ -140,6 +143,10 @@ const config: Configuration = {
       '@redhat-cloud-services/frontend-components/useChrome': path.join(
         onpremDepsSrc,
         'frontend-components/useChrome.ts'
+      ),
+      '@redhat-cloud-services/frontend-components/useChromeLocale': path.join(
+        onpremDepsSrc,
+        'frontend-components/useChromeLocale.ts'
       ),
       '@redhat-cloud-services/frontend-components/AsyncComponent': path.join(
         onpremDepsSrc,
