@@ -141,6 +141,10 @@ const config: Configuration = {
         onpremDepsSrc,
         'frontend-components/useChrome.ts'
       ),
+      '@redhat-cloud-services/frontend-components/useChromeLocale': path.join(
+        onpremDepsSrc,
+        'frontend-components/useChromeLocale.ts'
+      ),
       '@redhat-cloud-services/frontend-components/AsyncComponent': path.join(
         onpremDepsSrc,
         'frontend-components/AsyncComponent.tsx'
