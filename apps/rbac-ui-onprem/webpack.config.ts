@@ -131,6 +131,9 @@ const config: Configuration = {
     modules: [
       srcDir,
       rbacSrcDir,
+      // Relative entry keeps webpack's normal lookup for nested node_modules
+      // (for example frontend-components' own frontend-components-translations).
+      'node_modules',
       path.join(rbacPkgRoot, 'node_modules'),
       path.resolve(__dirname, '../../node_modules'),
     ],

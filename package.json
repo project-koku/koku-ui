@@ -136,6 +136,9 @@
     "nanoid": "^6.0.1",
     "webpack": "5.113.0",
     "zod@4": "4.6.7",
+    "insights-rbac-frontend": {
+      "@redhat-cloud-services/javascript-clients-shared": "2.0.21"
+    },
     "@patternfly/patternfly": "6.6.1",
     "@patternfly/react-charts": "8.6.1",
     "@patternfly/react-core": "6.6.2",
