@@ -145,6 +145,6 @@
     "@patternfly/react-tokens": "6.6.1"
   },
   "dependencies": {
-    "qs": "^6.17.1"
+    "qs": "^6.17.2"
   }
 }
