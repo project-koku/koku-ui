@@ -136,6 +136,8 @@
     "nanoid": "^6.0.1",
     "uri-js": "npm:@wraith-ops/uri-js@^4.4.2",
     "webpack": "5.113.0",
+    "ws@7": "7.5.15",
+    "ws@8": "8.23.2",
     "zod@4": "4.6.7",
     "@patternfly/patternfly": "6.6.1",
     "@patternfly/react-charts": "8.6.1",
