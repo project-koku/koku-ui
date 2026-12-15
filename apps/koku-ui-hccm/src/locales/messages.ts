@@ -204,6 +204,26 @@ const messages = defineMessages({
     description: 'Breakdown back to page titles',
     id: 'breakdownBackToTitles',
   },
+  breakdownCostDetailsInfrastructure: {
+    defaultMessage: 'Infrastructure',
+    description: 'Cost details tree table: distributed cost of infrastructure rates',
+    id: 'breakdownCostDetailsInfrastructure',
+  },
+  breakdownCostDetailsPercentColumn: {
+    defaultMessage: '% of cost',
+    description: 'Cost details tree table: column with the share of the total cost',
+    id: 'breakdownCostDetailsPercentColumn',
+  },
+  breakdownCostDetailsProjectCost: {
+    defaultMessage: 'Project cost',
+    description: 'Cost details tree table: the cost of the rates on the selected projects, before overhead',
+    id: 'breakdownCostDetailsProjectCost',
+  },
+  breakdownCostDetailsTitle: {
+    defaultMessage: 'Cost details',
+    description: 'Cost details tab: the cost split by price list rate',
+    id: 'breakdownCostDetailsTitle',
+  },
   breakdownCostOverviewTitle: {
     defaultMessage: 'Cost overview',
     description: 'Cost overview',

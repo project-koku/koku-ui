@@ -557,6 +557,30 @@
         }
       }
     ],
+    "breakdownCostDetailsInfrastructure": [
+      {
+        "type": 0,
+        "value": "Infrastructure"
+      }
+    ],
+    "breakdownCostDetailsPercentColumn": [
+      {
+        "type": 0,
+        "value": "% of cost"
+      }
+    ],
+    "breakdownCostDetailsProjectCost": [
+      {
+        "type": 0,
+        "value": "Project cost"
+      }
+    ],
+    "breakdownCostDetailsTitle": [
+      {
+        "type": 0,
+        "value": "Cost details"
+      }
+    ],
     "breakdownCostOverviewTitle": [
       {
         "type": 0,
