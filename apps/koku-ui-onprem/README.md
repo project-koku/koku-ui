@@ -225,9 +225,13 @@ The host wraps the app in `FlagProvider` from the stub so federated remotes shar
 
 ## Releasing Koku UI OnPrem
 
-This [RELEASE][release-doc] doc describes how to release Koku UI OnPrem. Pushing to main builds the image.
+See [RELEASE.md](RELEASE.md) for:
+
+- Publishing the **community** image to `quay.io/project-koku/koku-ui-onprem` (GitHub Actions: SHA and `latest` tags)
+- Promoting the **Konflux** build (under `quay.io/redhat-user-workloads/cost-mgmt-dev-tenant/koku-ui-onprem`) via `koku-service-operator` (`npm run release:service-operator`, or `npm run release:all` → `koku-ui-onprem`)
+
+These are different images. Pushing to `main` triggers both: Actions publishes the community Quay tags testers use for public pulls; Konflux builds the snapshot used for production Release YAML.
 
 [Jira]: https://redhat.atlassian.net/projects/COST/
 [Patternfly]: https://www.patternfly.org/
-[release-doc]: https://github.com/project-koku/koku-ui/blob/main/apps/koku-ui-onprem/RELEASE.md
 
