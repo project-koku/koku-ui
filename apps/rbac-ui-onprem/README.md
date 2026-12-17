@@ -1,6 +1,6 @@
 # rbac-ui-onprem
 
-On-prem federated remote for **insights-rbac-ui** (scope `rbac-ui-onprem`, `/rbac/`, `./Iam`). No upstream repo edits — vendored upstream + `onprem-cloud-deps` platform aliases; **`useAppLink` shim only** (PF SkeletonTable shims removed 2026-06-01).
+On-prem federated remote for **insights-rbac-ui** (scope `rbac-ui-onprem`, `/rbac/`, `./Iam`). The entry point enables `onPremServiceAccounts` for the rbac-mini-backed User Access screens. The build uses the vendored upstream sources with `onprem-cloud-deps` platform aliases and the `useAppLink` shim.
 
 ## Vendored upstream (Konflux / hermetic CI)
 
