@@ -9632,7 +9632,7 @@
     "exchangeRateRequiresStatic": [
       {
         "type": 0,
-        "value": "Create a static exchange rate before enabling this currency."
+        "value": "Create static exchange rates that cover the system default and display currency through next month before enabling this currency."
       }
     ],
     "exchangeRateStatus": [

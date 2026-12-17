@@ -2280,9 +2280,10 @@ const messages = defineMessages({
     id: 'exchangeRateDisabled',
   },
   exchangeRateRequiresStatic: {
-    defaultMessage: 'Create a static exchange rate before enabling this currency.',
+    defaultMessage:
+      'Create static exchange rates that cover the system default and display currency through next month before enabling this currency.',
     description:
-      'Create a static exchange rate before enabling this currency. Reports cannot convert costs without one.',
+      'Tooltip when a disabled currency is not enable-ready. Offline enablement needs bidirectional coverage to every required target across the retained window through next month, not merely that some static rate exists.',
     id: 'exchangeRateRequiresStatic',
   },
   exchangeRateLoadingStateDesc: {

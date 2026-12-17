@@ -34,6 +34,7 @@ export interface SettingsCurrencyData {
   enabled?: boolean;
   has_dynamic_rate?: boolean;
   is_disableable?: boolean;
+  is_enableable?: boolean;
   static_rates?: SettingsRateData[];
 }
 

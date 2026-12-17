@@ -33,6 +33,15 @@ interface EnableRateStateProps {
 
 type EnableRateProps = EnableRateOwnProps;
 
+const isCurrencyEnableable = (settings?: SettingsCurrencyData) => {
+  if (typeof settings?.is_enableable === 'boolean') {
+    return settings.is_enableable;
+  }
+  // APIs without is_enableable: a dynamic rate, or any static rate as base, was treated as ready.
+  return Boolean(settings?.static_rates?.length) || settings?.has_dynamic_rate !== false;
+};
+
+// Enable/disable switch on an exchange-rate catalog row.
 const EnableRate: React.FC<EnableRateProps> = ({ canWrite, isDisabled, isDispatch = true, onEnable, settings }) => {
   const dispatch: ThunkDispatch<RootState, any, AnyAction> = useDispatch();
   const intl = useIntl();
@@ -56,24 +65,25 @@ const EnableRate: React.FC<EnableRateProps> = ({ canWrite, isDisabled, isDispatc
   };
 
   const getEnableToggle = () => {
-    const canDisable = settings?.is_disableable;
-    const requiresStaticRate = !settings?.static_rates?.length && settings?.has_dynamic_rate === false;
+    const canDisable = Boolean(settings?.is_disableable);
+    const canEnable = isCurrencyEnableable(settings);
+    const isToggleDisabled = !canWrite || Boolean(isDisabled) || (isEnabled ? !canDisable : !canEnable);
 
     const enableToggle = (
       <Switch
         aria-label={intl.formatMessage(messages.exchangeRateEnableAriaLabel)}
         id={`currency-enable-${settings?.code ?? ''}`}
         isChecked={isEnabled}
-        isDisabled={!canDisable || !canWrite || isDisabled || requiresStaticRate}
+        isDisabled={isToggleDisabled}
         onChange={(_evt, checked: boolean) => handleOnChange(checked)}
       />
     );
 
     if (!canWrite) {
       return getTooltip(enableToggle, messages.readOnlyPermissions);
-    } else if (!canDisable) {
+    } else if (isEnabled && !canDisable) {
       return getTooltip(enableToggle, messages.exchangeRateDisabled);
-    } else if (requiresStaticRate) {
+    } else if (!isEnabled && !canEnable) {
       return getTooltip(enableToggle, messages.exchangeRateRequiresStatic);
     } else {
       return enableToggle;
@@ -120,6 +130,8 @@ const EnableRate: React.FC<EnableRateProps> = ({ canWrite, isDisabled, isDispatc
       }
     }
   }, [isEnabled, isFinish, onEnable, settings?.code, settingsError, settingsFetchStatus]);
+
+  // Render
 
   return getEnableToggle();
 };
