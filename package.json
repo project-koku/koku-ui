@@ -139,16 +139,14 @@
     "ws@7": "7.5.15",
     "ws@8": "8.23.2",
     "zod@4": "4.6.7",
-    "insights-rbac-frontend": {
-      "@redhat-cloud-services/javascript-clients-shared": "2.0.24"
-    },
     "@patternfly/patternfly": "6.6.1",
     "@patternfly/react-charts": "8.6.1",
     "@patternfly/react-core": "6.6.2",
     "@patternfly/react-icons": "6.6.1",
     "@patternfly/react-styles": "6.6.1",
     "@patternfly/react-table": "6.6.2",
-    "@patternfly/react-tokens": "6.6.1"
+    "@patternfly/react-tokens": "6.6.1",
+    "@redhat-cloud-services/javascript-clients-shared": "2.0.24"
   },
   "dependencies": {
     "qs": "^6.17.2"
