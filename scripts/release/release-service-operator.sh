@@ -38,6 +38,9 @@ default()
 
   DEFAULT_PROD_URL="https://catalog.redhat.com/en/software/containers/costmanagement/costmanagement-ui-rhel10/6a61352573959eecfb2275d5#security"
   DEFAULT_STAGE_URL="https://catalog.stage.redhat.com/en/software/containers/costmanagement/costmanagement-ui-rhel10/6a613526f9456113ab924dd9#security"
+  # Red Hat Catalog overview (verify production tags after Release succeeds).
+  CATALOG_OVERVIEW_URL="https://catalog.redhat.com/en/software/containers/costmanagement/costmanagement-ui-rhel10/6a61352573959eecfb2275d5#overview"
+  ONPREM_RELEASE_PROCESS_URL="https://gitlab.cee.redhat.com/cost-management/service-docs/-/blob/main/docs/operations/on-prem-release-process.md"
 
   CVE_URL_PREFIX="https://access.redhat.com/security/cve/"
   JIRA_BASE_URL="${JIRA_BASE_URL:-https://redhat.atlassian.net}"
@@ -1660,6 +1663,39 @@ applyReleaseOc()
   echo ""
   echo "*** Full status: oc get release ${RELEASE_NAME} -o yaml"
   echo "*** Konflux UI: ${KONFLUX_APP}/releases"
+  printVerifyProductionGuidance
+}
+
+# On-prem release process step 5 — how to confirm the image landed in production.
+printVerifyProductionGuidance()
+{
+  ARTIFACTS_URL="${KONFLUX_APP}/releases/${RELEASE_NAME}/artifacts"
+  stepBanner "Verify production availability (after the Release succeeds)"
+  cat <<- EEOOFF
+*** Wait until the Konflux Release ${RELEASE_NAME} reaches a successful state, then:
+
+1. Open Release artifacts:
+   ${ARTIFACTS_URL}
+
+2. Open the Internal advisory URL (advisory.yaml under releng/advisories).
+   Note the image tags listed there, for example:
+     tags:
+       - "0"
+       - 0-<build-id>
+       - "<build-id>"
+       - <manifest-digest>
+       - latest
+
+3. Confirm the same tags on Red Hat Catalog (costmanagement-ui-rhel10):
+   ${CATALOG_OVERVIEW_URL}
+   - Use "+N more" / Additional tags to match the advisory tags (build id + digest).
+   - "Updated …" should reflect a recent publish for this release.
+   - The health index can lag; check the "Health index accurate" date, not only the score.
+
+*** Monitor: oc get release ${RELEASE_NAME} -n ${NAMESPACE} -w
+*** Konflux releases: ${KONFLUX_APP}/releases
+*** Full process: ${ONPREM_RELEASE_PROCESS_URL}
+EEOOFF
 }
 
 # Create or update the GitHub PR via gh (title + body). Do not rely on the compare URL UI.

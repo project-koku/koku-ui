@@ -95,9 +95,21 @@ After a commit reaches `main`, wait for the image to build. Ensure a successful 
 
 Deploy the resulting image to an on-prem cluster and verify expected changes before promoting via the service-operator Release.
 
+## Verify production availability
+
+After `oc create` and the Konflux Release succeeds (on-prem release process step 5):
+
+1. Open the Release **Artifacts** tab in Konflux for that Release name (the script prints the URL).
+2. Open the **Internal** advisory URL (`advisory.yaml` under releng/advisories) and note the image `tags` (for example `0`, `0-<build-id>`, `<build-id>`, digest, `latest`).
+3. On [Red Hat Catalog — costmanagement-ui-rhel10][catalog-overview], confirm the same tags via **+N more** / Additional tags. A recent **Updated** timestamp is a good signal the image published; the health index can lag — check **Health index accurate**, not only the score.
+
+See also the full [on-prem release process][onprem-release-process].
+
 ## Troubleshooting
 
 If an on-prem environment has not updated as expected, ask in the konflux-users channels of http://coreos.slack.com.
 
 [component-activity]: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/cost-mgmt-dev-tenant/applications/koku-ui-onprem/activity
 [konflux-releases]: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/cost-mgmt-dev-tenant/applications/koku-ui-onprem/releases
+[catalog-overview]: https://catalog.redhat.com/en/software/containers/costmanagement/costmanagement-ui-rhel10/6a61352573959eecfb2275d5#overview
+[onprem-release-process]: https://gitlab.cee.redhat.com/cost-management/service-docs/-/blob/main/docs/operations/on-prem-release-process.md
