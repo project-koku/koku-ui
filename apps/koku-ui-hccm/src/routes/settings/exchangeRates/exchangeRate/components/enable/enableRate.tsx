@@ -34,7 +34,7 @@ interface EnableRateStateProps {
 type EnableRateProps = EnableRateOwnProps;
 
 const isCurrencyEnableable = (settings?: SettingsCurrencyData) => {
-  if (typeof settings?.is_enableable === 'boolean') {
+  if (settings?.is_enableable !== undefined) {
     return settings.is_enableable;
   }
   // APIs without is_enableable: a dynamic rate, or any static rate as base, was treated as ready.
@@ -65,7 +65,7 @@ const EnableRate: React.FC<EnableRateProps> = ({ canWrite, isDisabled, isDispatc
   };
 
   const getEnableToggle = () => {
-    const canDisable = Boolean(settings?.is_disableable);
+    const canDisable = settings?.is_disableable;
     const canEnable = isCurrencyEnableable(settings);
     const isToggleDisabled = !canWrite || Boolean(isDisabled) || (isEnabled ? !canDisable : !canEnable);
 
