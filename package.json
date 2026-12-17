@@ -53,7 +53,7 @@
     "start:onprem:operator:koku-ui-sources": "KOKU_UI_ONPREM_SOURCES_ENABLED=false npm run start:onprem:operator",
     "start:quick:start:koku": "API_TOKEN=false API_PROXY_URL=http://localhost:8000/api/cost-management/v1 KOKU_UI_ONPREM_ENABLED=false npm run start:onprem",
     "start:quick:start:koku:onprem": "API_TOKEN=false API_PROXY_URL=http://localhost:8000/api/cost-management/v1 npm run start:onprem",
-    "postinstall": "node scripts/patch-domutils-compat.mjs"
+    "postinstall": "node -e \"const fs=require('fs');const p='scripts/patch-domutils-compat.mjs';if(!fs.existsSync(p)){console.warn('[postinstall] '+p+' missing; skip');process.exit(0)}\" && node scripts/patch-domutils-compat.mjs"
   },
   "scripts-info": {
     "check:dependencies": "Checks for outdated dependencies in each workspace",
