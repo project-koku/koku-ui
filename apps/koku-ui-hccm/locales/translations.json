@@ -369,7 +369,7 @@
   "exchangeRateLoadingStateDesc": "Searching for your exchange rates. Do not refresh the browser",
   "exchangeRateLoadingStateTitle": "Looking for exchange rates...",
   "exchangeRateNotAssigned": "No exchange rates are assigned",
-  "exchangeRateRequiresStatic": "Create a static exchange rate before enabling this currency.",
+  "exchangeRateRequiresStatic": "Create static exchange rates that cover the system default and display currency through next month before enabling this currency.",
   "exchangeRateStatus": "{value, select, active {Active} expired {Expired} upcoming {Upcoming} other {}}",
   "exchangeRateSwapCurrency": "Swap currencies",
   "exchangeRateTooLong": "Should not exceed 15 decimals",

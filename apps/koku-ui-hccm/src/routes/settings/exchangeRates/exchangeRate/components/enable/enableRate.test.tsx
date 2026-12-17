@@ -92,6 +92,7 @@ const currency = {
   code: 'USD',
   enabled: true,
   is_disableable: true,
+  is_enableable: true,
 } as any;
 
 const renderEnable = (ui: React.ReactElement, store = makeStore()) =>
@@ -127,33 +128,82 @@ describe('EnableRate', () => {
     expect(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i })).toBeDisabled();
   });
 
-  test('disables switch when there is no static rate and no dynamic rate', () => {
-    renderEnable(<EnableRate canWrite settings={{ ...currency, has_dynamic_rate: false }} />);
+  test('disables switch when a disabled currency is not enableable', () => {
+    renderEnable(
+      <EnableRate
+        canWrite
+        settings={{ ...currency, enabled: false, is_enableable: false, has_dynamic_rate: false, static_rates: [] }}
+      />
+    );
     expect(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i })).toBeDisabled();
-
-    renderEnable(<EnableRate canWrite settings={{ ...currency, has_dynamic_rate: false, static_rates: [] }} />);
-    expect(screen.getAllByRole('switch', { name: /toggle currency enabled or disabled/i })[1]).toBeDisabled();
   });
 
-  test('leaves switch enabled when a static rate exists', () => {
+  test('disables switch when static rates exist but is_enableable is false', () => {
     renderEnable(
-      <EnableRate canWrite settings={{ ...currency, has_dynamic_rate: false, static_rates: [{ uuid: 'rate-1' }] }} />
+      <EnableRate
+        canWrite
+        settings={{
+          ...currency,
+          enabled: false,
+          is_enableable: false,
+          has_dynamic_rate: false,
+          static_rates: [{ uuid: 'rate-1' }],
+        }}
+      />
+    );
+    expect(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i })).toBeDisabled();
+  });
+
+  test('leaves switch enabled when is_enableable is true without static rates', () => {
+    renderEnable(
+      <EnableRate
+        canWrite
+        settings={{ ...currency, enabled: false, is_enableable: true, has_dynamic_rate: false, static_rates: [] }}
+      />
     );
     expect(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i })).toBeEnabled();
   });
 
-  test('leaves switch enabled when a dynamic rate exists', () => {
-    renderEnable(<EnableRate canWrite settings={{ ...currency, has_dynamic_rate: true, static_rates: [] }} />);
+  test('falls back to static rate presence when is_enableable is omitted', () => {
+    const { unmount } = renderEnable(
+      <EnableRate
+        canWrite
+        settings={{
+          ...currency,
+          enabled: false,
+          is_enableable: undefined,
+          has_dynamic_rate: false,
+          static_rates: [],
+        }}
+      />
+    );
+    expect(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i })).toBeDisabled();
+    unmount();
+
+    renderEnable(
+      <EnableRate
+        canWrite
+        settings={{
+          ...currency,
+          enabled: false,
+          is_enableable: undefined,
+          has_dynamic_rate: false,
+          static_rates: [{ uuid: 'rate-1' }],
+        }}
+      />
+    );
     expect(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i })).toBeEnabled();
   });
 
-  test('explains that a static exchange rate is required', async () => {
-    renderEnable(<EnableRate canWrite settings={{ ...currency, has_dynamic_rate: false, static_rates: [] }} />);
+  test('explains that static coverage is required before enable', async () => {
+    renderEnable(
+      <EnableRate canWrite settings={{ ...currency, enabled: false, is_enableable: false, static_rates: [] }} />
+    );
 
     fireEvent.mouseEnter(screen.getByRole('switch', { name: /toggle currency enabled or disabled/i }).closest('span')!);
 
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
-      'Create a static exchange rate before enabling this currency.'
+      'Create static exchange rates that cover the system default and display currency through next month before enabling this currency.'
     );
   });
 
