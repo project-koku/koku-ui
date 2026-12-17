@@ -11,6 +11,7 @@ import { FeatureToggleType } from './featureToggleType';
 
 jest.mock('@redhat-cloud-services/frontend-components/useChrome', () => ({
   useChrome: () => ({
+    language: 'en',
     auth: {
       getUser: jest.fn(() =>
         Promise.resolve({

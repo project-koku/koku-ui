@@ -3,7 +3,11 @@ import { createIntl, createIntlCache } from 'react-intl';
 // eslint-disable-next-line no-restricted-imports
 import messages from '../../../locales/data.json';
 
-const locale = navigator.language.split(/[-_]/)[0] || 'en';
+// Same resolution as useChrome().locale || navigator… — useChrome is a React hook
+// and cannot run here. Chrome renamed language → locale (RHCLOUD-53835).
+const chrome = (window as any).insights?.chrome;
+const language = chrome?.locale || chrome?.language;
+const locale = language || navigator.language.split(/[-_]/)[0] || 'en';
 export const getLocale = () => {
   return locale;
 };

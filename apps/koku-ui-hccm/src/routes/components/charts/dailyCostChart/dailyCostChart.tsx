@@ -396,7 +396,6 @@ class DailyCostChartBase extends React.Component<DailyCostChartProps, State> {
         )}
         <div className="chartOverride" ref={this.containerRef}>
           <div style={{ height: chartHeight }}>
-            DAILY COST
             <Chart
               containerComponent={container}
               domain={domain}

@@ -159,6 +159,49 @@ export const isDataAvailable = (series: ChartSeries[], hiddenSeries: Set<number>
   return unavailable.length !== (series ? series.length : 0);
 };
 
+const isPlottableDatumValue = (datum: any) => {
+  if (datum?.yVal !== undefined && datum?.yVal !== null && datum.yVal !== 0) {
+    return true;
+  }
+  if (Array.isArray(datum?.y)) {
+    return datum.y.some((value: number | null | undefined) => value !== null && value !== undefined && value !== 0);
+  }
+  if (datum?.y0 !== undefined && datum?.y0 !== null && datum.y0 !== 0) {
+    return true;
+  }
+  return datum?.y !== null && datum?.y !== undefined && datum.y !== 0;
+};
+
+/**
+ * Returns true when any datum has a non-null, non-zero plottable value.
+ * Ignores legend visibility — callers must not pass filtered/hidden series here,
+ * so users can re-enable series after hiding them all.
+ */
+export const hasPlottableChartValues = (...dataSets: (any[] | undefined)[]) => {
+  for (const data of dataSets) {
+    if (!data?.length) {
+      continue;
+    }
+    for (const datum of data) {
+      if (isPlottableDatumValue(datum)) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
+/**
+ * Returns true when any chart series has at least one plottable value.
+ * Based on series data only — does not consult hiddenSeries / interactive legends.
+ */
+export const hasPlottableChartSeries = (series?: ChartSeries[]) => {
+  if (!series?.length) {
+    return false;
+  }
+  return series.some(s => hasPlottableChartValues(s.data as any[]));
+};
+
 // Returns true if data series is hidden
 export const isDataHidden = (series: ChartSeries[], hiddenSeries: Set<number>, data: any) => {
   if (data && data.length) {

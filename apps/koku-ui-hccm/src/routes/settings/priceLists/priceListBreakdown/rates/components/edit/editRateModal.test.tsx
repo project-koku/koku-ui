@@ -81,7 +81,7 @@ describe('EditRateModal', () => {
         </IntlProvider>
       </Provider>
     );
-    fireEvent.click(screen.getByRole('button', { name: /edit rate/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
     await waitFor(() => expect(onEdit).toHaveBeenCalled());
   });
 
@@ -97,7 +97,7 @@ describe('EditRateModal', () => {
         </IntlProvider>
       </Provider>
     );
-    fireEvent.click(screen.getByRole('button', { name: /edit rate/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
     expect(dispatchSpy).toHaveBeenCalled();
   });
 
@@ -111,7 +111,7 @@ describe('EditRateModal', () => {
         </IntlProvider>
       </Provider>
     );
-    fireEvent.click(screen.getByRole('button', { name: /edit rate/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
     expect(onEdit).toHaveBeenCalledTimes(1);
     expect(onEdit).toHaveBeenCalledWith(
       expect.arrayContaining([expect.objectContaining({ custom_name: 'Edited', metric: { name: 'cpu_core_request' } })])

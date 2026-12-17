@@ -1,15 +1,45 @@
-import { getLocale, ignoreDefaultMessageError } from './intl';
-
 describe('i18n intl', () => {
-  test('getLocale returns a language code', () => {
+  const originalInsights = (window as Window & { insights?: unknown }).insights;
+
+  afterEach(() => {
+    (window as Window & { insights?: unknown }).insights = originalInsights;
+    jest.resetModules();
+  });
+
+  test('getLocale prefers chrome.locale when present', async () => {
+    (window as any).insights = {
+      chrome: { locale: 'fr' },
+    };
+    jest.resetModules();
+    const { getLocale } = await import('./intl');
+    expect(getLocale()).toBe('fr');
+  });
+
+  test('getLocale falls back to chrome.language when locale is absent', async () => {
+    (window as any).insights = {
+      chrome: { language: 'ja' },
+    };
+    jest.resetModules();
+    const { getLocale } = await import('./intl');
+    expect(getLocale()).toBe('ja');
+  });
+
+  test('getLocale falls back to navigator when chrome locale is absent', async () => {
+    delete (window as any).insights;
+    jest.resetModules();
+    const { getLocale } = await import('./intl');
     expect(getLocale()).toMatch(/^[a-z]{2}/);
   });
 
-  test('ignoreDefaultMessageError swallows missing translations', () => {
+  test('ignoreDefaultMessageError swallows missing translations', async () => {
+    jest.resetModules();
+    const { ignoreDefaultMessageError } = await import('./intl');
     expect(() => ignoreDefaultMessageError({ code: 'MISSING_TRANSLATION' })).not.toThrow();
   });
 
-  test('ignoreDefaultMessageError rethrows other errors', () => {
+  test('ignoreDefaultMessageError rethrows other errors', async () => {
+    jest.resetModules();
+    const { ignoreDefaultMessageError } = await import('./intl');
     expect(() => ignoreDefaultMessageError({ code: 'OTHER' })).toThrow();
   });
 });

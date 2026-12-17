@@ -11,6 +11,7 @@ import React from 'react';
 import type { WrappedComponentProps } from 'react-intl';
 import { injectIntl } from 'react-intl';
 import { ComputedReportItemValueType, getResizeObserver } from 'routes/components/charts/common';
+import { ChartEmptyState } from 'routes/components/charts/common/chartEmptyState';
 import { noop } from 'routes/utils/noop';
 import type { reportActions } from 'store/reports';
 import { formatCurrency } from 'utils/format';
@@ -556,14 +557,16 @@ class CostBreakdownChartBase extends React.Component<CostBreakdownChartProps, an
 
     // componentDidUpdate rebuilds data after currency changes, but that runs after this
     // render — skip the chart until state.units matches so we don't paint the previous currency.
-    const isSkeleton =
-      !currency || !report || currency !== units || !(data && links) || !links.find(link => link.value !== 0);
+    const isSkeleton = !currency || !report || currency !== units || !(data && links);
+    const hasNoData = !isSkeleton && !links.some(link => link.value !== 0);
 
     return (
       <div className="chartOverride" ref={this.containerRef}>
-        <div style={{ height: chartStyles.chartHeight }}>
+        <div style={chartStyles.chartContainer}>
           {isSkeleton ? (
             this.getSkeleton()
+          ) : hasNoData ? (
+            <ChartEmptyState intl={intl} />
           ) : (
             <Charts
               height={chartStyles.chartHeight}

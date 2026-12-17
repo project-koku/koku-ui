@@ -1,5 +1,17 @@
 import { getInteractiveLegendItemStyles } from '@patternfly/react-charts/victory';
-import { getChartNames, getDomain, getLegendData, getResizeObserver, getTooltipLabel, initHiddenSeries, isDataAvailable, isDataHidden, isSeriesHidden } from './chartUtils';
+import {
+  getChartNames,
+  getDomain,
+  getLegendData,
+  getResizeObserver,
+  getTooltipLabel,
+  hasPlottableChartSeries,
+  hasPlottableChartValues,
+  initHiddenSeries,
+  isDataAvailable,
+  isDataHidden,
+  isSeriesHidden,
+} from './chartUtils';
 
 jest.mock('@patternfly/react-charts/victory', () => ({ __esModule: true, getInteractiveLegendItemStyles: jest.fn((hidden: boolean) => ({ hidden })) }));
 
@@ -88,6 +100,16 @@ describe('chartUtils', () => {
 		expect(isDataAvailable([mkSeries([], 'a'), mkSeries([], 'b')] as any, new Set<number>())).toBe(false);
 		expect(isDataAvailable([mkSeries([{ y: 1 }], 'a')] as any, new Set<number>([0]))).toBe(false);
 		expect(isDataAvailable([mkSeries([{ y: 1 }], 'a')] as any, new Set<number>())).toBe(true);
+	});
+
+	test('hasPlottableChartValues and hasPlottableChartSeries ignore null and zero', () => {
+		expect(hasPlottableChartValues([{ y: 0 }], [{ y: null }], [{ y: 0, y0: 0 }])).toBe(false);
+		expect(hasPlottableChartValues(undefined, [])).toBe(false);
+		expect(hasPlottableChartValues([{ y: 0 }], [{ y: 2 }])).toBe(true);
+		expect(hasPlottableChartValues([{ y: 0, y0: 3 }])).toBe(true);
+		expect(hasPlottableChartSeries(undefined)).toBe(false);
+		expect(hasPlottableChartSeries([mkSeries([{ y: 0 }]) as any])).toBe(false);
+		expect(hasPlottableChartSeries([mkSeries([{ y: 1 }]) as any])).toBe(true);
 	});
 
 	test('isDataHidden returns true when data childName matches hidden series childName', () => {

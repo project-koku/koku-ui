@@ -28,6 +28,7 @@ const mockGetUser = jest.fn(() =>
 
 jest.mock('@redhat-cloud-services/frontend-components/useChrome', () => ({
   useChrome: () => ({
+    language: 'en',
     auth: {
       getUser: (...args: unknown[]) => mockGetUser(...args),
     },
