@@ -22,6 +22,7 @@
     "lint": "npm-run-all lint:*",
     "lint:ts": "eslint src",
     "lint:ts:fix": "eslint src --fix",
+    "release:service-operator": "sh ../../scripts/release/release-service-operator.sh",
     "test": "jest",
     "test:update": "",
     "test:cypress": "cypress run --config-file ./cypress/cypress.config.ts",
@@ -39,6 +40,7 @@
     "ts-webpack": "npm run ts-node -- ../../node_modules/.bin/webpack"
   },
   "scripts-info": {
+    "release:service-operator": "Konflux Release YAML for koku-ui-onprem: prepare+push+PR, or oc create only (-a)",
     "translations": "Update localization files with latest messages"
   },
   "dependencies": {
