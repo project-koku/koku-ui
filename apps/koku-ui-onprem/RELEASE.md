@@ -30,7 +30,7 @@ snapshot separately in Konflux before preparing the Release.
 
 ## Promote to production (service operator)
 
-Production promotion is a Konflux `Release` YAML in [koku-service-operator](https://github.com/project-koku/koku-service-operator) under `releases/koku-ui-onprem/`. Merging that PR is what promotes the UI image to the Red Hat registry.
+Production promotion starts when you `oc create` the Konflux `Release` YAML from [koku-service-operator](https://github.com/project-koku/koku-service-operator) under `releases/koku-ui-onprem/` (after PR review, before merge). Merging the PR records the reviewed manifest on `main`; it is not the cluster create step.
 
 `release-service-operator.sh` (same fork pattern as `release-app-interface`: fresh upstream clone, push via your GitHub fork, optional `-u` to sync fork `main` — set `GITHUB_USER` if needed).
 
@@ -75,7 +75,7 @@ sh scripts/release/release-service-operator.sh      # prepare (default) or oc cr
 sh scripts/release/release-service-operator.sh -a  # oc create only
 ```
 
-Use `-n` for a dry run of prepare mode (no push/PR/create; YAML is copied under `/tmp` for inspection). Do not combine `-n` with `-a`.
+Use `-n` for a dry run of prepare mode (no push/PR/create; YAML is copied to a private `mktemp` directory for inspection). Do not combine `-n` with `-a`.
 
 SaaS apps still use app-interface. In `release:all`, choose `all (app-interface)` for HCCM+ROS only — on-prem is always a separate release.
 
@@ -83,9 +83,11 @@ SaaS apps still use app-interface. In `release:all`, choose `all (app-interface)
 
 1. Promote the latest stage release in [Konflux][konflux-releases] and note the snapshot name
 2. Add `releases/koku-ui-onprem/<snapshot>.yaml` on a branch in koku-service-operator (see recent PRs such as [#268](https://github.com/project-koku/koku-service-operator/pull/268))
-3. Refresh CVEs with `releases/scripts/update-release-cves.py`, then open a PR
-4. After review and before merge: `oc create -f releases/koku-ui-onprem/<snapshot>.yaml` in `cost-mgmt-dev-tenant` (same as Typical flow step 2; Release specs are immutable — retries use a new `metadata.name`)
-5. Merge the PR once the Release looks good
+3. Refresh CVEs with `releases/scripts/update-release-cves.py`
+4. For an RHSA, also collect CVE IDs from related Vulnerability Jiras (and any catalog misses) and merge them into `releaseNotes.cves` before opening the PR
+5. Open a PR for review
+6. After review and before merge: `oc create -f releases/koku-ui-onprem/<snapshot>.yaml` in `cost-mgmt-dev-tenant` (this starts promotion; Release specs are immutable — retries use a new `metadata.name`)
+7. Merge the PR once the Release looks good
 
 ## Testing
 

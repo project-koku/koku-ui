@@ -12,7 +12,7 @@ On-prem UI has no Chrome stage/prod and does not use app-interface. Production p
 ## Requirements
 
 - `npm run release:all` offers `koku-ui-onprem` alongside HCCM/ROS, and renames the SaaS bulk choice to `all (app-interface)`.
-- On-prem release clones `project-koku/koku-service-operator`, adds one Release YAML for a confirmed Konflux snapshot, and supports PR / `oc apply` as separate steps.
+- On-prem release clones `project-koku/koku-service-operator`, adds one Release YAML for a confirmed Konflux snapshot, and supports PR / `oc create` as separate steps (Release specs are immutable; retries use a new `metadata.name`, not `oc apply`).
 - Snapshot names follow `koku-ui-onprem-YYYYMMDD-HHMMSS-000`; Quay push SHAs are shown for verification only (no Konflux API).
 - Advisory type follows on-prem release process step 3: `RHSA` / `RHBA` / `RHEA` from release content (`RHSA` > `RHBA` > `RHEA`). Only `RHSA` includes `cves`.
 - Jira keys write to `releaseNotes.issues.fixed` (bugs, features, vulns). For `RHSA`, CVE notes come from `update-release-cves.py` plus CVEs pulled from Vulnerability Jiras.

@@ -8,7 +8,11 @@ default()
   SCRIPT=`basename $0`
   SCRIPT_DIR=`dirname $0`
   SCRIPT_DIR=`cd $SCRIPT_DIR; pwd`
-  TMP_DIR="/tmp/$SCRIPT.$$"
+  # Private, unpredictable checkout dir (not /tmp/$SCRIPT.$$).
+  TMP_DIR=`mktemp -d "${TMPDIR:-/tmp}/${SCRIPT}.XXXXXX"` || {
+    echo "*** mktemp failed; cannot create private temp directory"
+    exit 1
+  }
 
   MAIN_BRANCH="main"
   COMPONENT="koku-ui-onprem"
@@ -44,6 +48,7 @@ default()
 
   MANUAL_CVES=
   JIRA_KEYS=
+  JIRA_FETCH_FAILED=0
   CONFIRM_CLEAN_STAGE=
   REUSE_YAML=
   RELEASE_NAME=
@@ -120,6 +125,33 @@ restoreJiraTracing()
     set -x
   fi
   JIRA_TRACE_WAS_X=
+}
+
+# Log proxy without userinfo (user:pass@host → host).
+sanitizeProxyForLog()
+{
+  printf '%s' "$1" | sed -E 's#(://)[^@/]+@#\1#'
+}
+
+# Reject non-HTTPS Jira base URLs before any credentialed request.
+requireJiraHttps()
+{
+  case "$JIRA_BASE_URL" in
+    https://*)
+      return 0
+      ;;
+    *)
+      echo "*** JIRA_BASE_URL must use https:// (got: ${JIRA_BASE_URL})"
+      echo "*** Refusing to send Jira credentials over cleartext HTTP."
+      exit 1
+      ;;
+  esac
+}
+
+# curl flags for credentialed Jira HTTPS only (no HTTP redirect downgrade).
+jiraCurl()
+{
+  curl --proto '=https' --proto-redir '=https' "$@"
 }
 
 requireCmd()
@@ -201,7 +233,10 @@ promptTask()
 # Resolve RELEASE_NAME from the checked-out Release YAML.
 resolveReleaseNameFromYaml()
 {
-  RELEASE_NAME=`yq eval -r '.metadata.name // empty' "$RELEASE_YAML" 2>/dev/null` || RELEASE_NAME=
+  RELEASE_NAME=`yq eval -r '.metadata.name // ""' "$RELEASE_YAML"` || {
+    echo "*** yq failed reading metadata.name from $RELEASE_YAML"
+    exit 1
+  }
   if [ -z "$RELEASE_NAME" ]; then
     RELEASE_NAME="${SNAPSHOT}-prod-1"
   fi
@@ -286,7 +321,6 @@ resolveForkOwner()
 # Fresh clone of upstream (origin points at project-koku until configureForkRemotes).
 cloneOperator()
 {
-  mkdir -p "$TMP_DIR"
   cd "$TMP_DIR"
 
   echo "\n*** Cloning $OPERATOR_UPSTREAM..."
@@ -439,7 +473,10 @@ maybeReuseYaml()
   fi
 
   REUSE_YAML=true
-  RELEASE_NAME=`yq eval -r '.metadata.name // empty' "$RELEASE_YAML" 2>/dev/null` || RELEASE_NAME=
+  RELEASE_NAME=`yq eval -r '.metadata.name // ""' "$RELEASE_YAML"` || {
+    echo "*** yq failed reading metadata.name from $RELEASE_YAML"
+    exit 1
+  }
   if [ -z "$RELEASE_NAME" ]; then
     RELEASE_NAME="${SNAPSHOT}-prod-1"
   fi
@@ -480,17 +517,19 @@ pickAdvisoryTypeManual()
 }
 
 # Classify JIRA_KEYS via Jira API into HAS_SECURITY / HAS_BUGS / HAS_FEATURES.
-# Returns 0 if at least one issue was classified.
+# Sets JIRA_FETCH_FAILED when a lookup fails. Returns 0 if at least one issue was classified.
 classifyJiraIssuesForAdvisory()
 {
   HAS_SECURITY=
   HAS_BUGS=
   HAS_FEATURES=
   CLASSIFIED=0
+  JIRA_FETCH_FAILED=0
 
   if [ -z "$JIRA_KEYS" ]; then
     return 1
   fi
+  requireJiraHttps
   disableJiraTracing
   if ! resolveJiraAuth; then
     restoreJiraTracing
@@ -502,15 +541,16 @@ classifyJiraIssuesForAdvisory()
   echo "\n*** Classifying Jira issues for advisory type..."
   for KEY in $JIRA_KEYS
   do
-    ISSUE_JSON=`curl -fsSL -u "${JIRA_USER}:${JIRA_TOKEN}" \
+    ISSUE_JSON=`jiraCurl -fsSL -u "${JIRA_USER}:${JIRA_TOKEN}" \
       "${JIRA_BASE_URL}/rest/api/3/issue/${KEY}?fields=summary,issuetype,labels,customfield_10667" 2>/dev/null` || ISSUE_JSON=
 
     if [ -z "$ISSUE_JSON" ]; then
       echo "*** Could not fetch $KEY"
+      JIRA_FETCH_FAILED=`expr ${JIRA_FETCH_FAILED:-0} + 1`
       continue
     fi
 
-    KIND=`echo "$ISSUE_JSON" | jq -r '
+    KIND=`printf '%s\n' "$ISSUE_JSON" | jq -r '
       def cve_id:
         (.fields.customfield_10667 // empty)
         | if . == "" or . == null then empty else . end;
@@ -526,8 +566,8 @@ classifyJiraIssuesForAdvisory()
       end
     '` || KIND=unknown
 
-    SUMMARY=`echo "$ISSUE_JSON" | jq -r '.fields.summary // empty' | cut -c1-72`
-    ITYPE=`echo "$ISSUE_JSON" | jq -r '.fields.issuetype.name // "?"'`
+    SUMMARY=`printf '%s\n' "$ISSUE_JSON" | jq -r '.fields.summary // empty' | cut -c1-72`
+    ITYPE=`printf '%s\n' "$ISSUE_JSON" | jq -r '.fields.issuetype.name // "?"'`
     case "$KIND" in
       security)
         HAS_SECURITY=true
@@ -609,11 +649,28 @@ finalizeAdvisoryType()
     else
       ADVISORY_TYPE=RHEA
     fi
+    # Failed lookups can hide a Vulnerability that would raise RHBA/RHEA to RHSA.
+    if [ "${JIRA_FETCH_FAILED:-0}" -gt 0 ] && [ -z "$HAS_SECURITY" ]; then
+      echo "*** ${JIRA_FETCH_FAILED} Jira lookup(s) failed; inferred $ADVISORY_TYPE may be incomplete."
+      printf "Use inferred $ADVISORY_TYPE anyway? [y/N] (n = pick manually): "
+      read YN || true
+      case "$YN" in
+        [Yy]*)
+          ;;
+        *)
+          echo "*** Pick the advisory type for this release:"
+          pickAdvisoryTypeManual
+          ;;
+      esac
+    fi
     echo "*** Advisory type: $ADVISORY_TYPE (from Jira; no catalog CVEs)"
     applyAdvisoryTypeToYaml
     return 0
   fi
 
+  if [ "${JIRA_FETCH_FAILED:-0}" -gt 0 ]; then
+    echo "*** ${JIRA_FETCH_FAILED} Jira lookup(s) failed and no issue was classified."
+  fi
   echo "*** No catalog CVEs and could not infer from Jira."
   echo "*** Pick the advisory type for this release:"
   pickAdvisoryTypeManual
@@ -763,19 +820,25 @@ resolveCatalogUrls()
 # Precedence: CATALOG_HTTPS_PROXY (explicit override) > existing https_proxy/ALL_PROXY > corp squid default.
 ensureCatalogProxy()
 {
+  case "$-" in
+    *x*) PROXY_TRACE_WAS_X=1; set +x ;;
+    *) PROXY_TRACE_WAS_X= ;;
+  esac
   if [ -n "${CATALOG_HTTPS_PROXY:-}" ]; then
     CATALOG_PROXY="$CATALOG_HTTPS_PROXY"
     export https_proxy="$CATALOG_PROXY"
     export HTTPS_PROXY="$CATALOG_PROXY"
     export http_proxy="$CATALOG_PROXY"
     export HTTP_PROXY="$CATALOG_PROXY"
-    echo "*** Catalog proxy from CATALOG_HTTPS_PROXY: $CATALOG_PROXY"
+    echo "*** Catalog proxy from CATALOG_HTTPS_PROXY: $(sanitizeProxyForLog "$CATALOG_PROXY")"
+    [ -n "$PROXY_TRACE_WAS_X" ] && set -x
     return 0
   fi
   if [ -n "${https_proxy:-${HTTPS_PROXY:-${ALL_PROXY:-${all_proxy:-}}}}" ]; then
     ACTIVE_PROXY="${https_proxy:-${HTTPS_PROXY:-${ALL_PROXY:-$all_proxy}}}"
-    echo "*** Using existing proxy from environment: $ACTIVE_PROXY"
+    echo "*** Using existing proxy from environment: $(sanitizeProxyForLog "$ACTIVE_PROXY")"
     echo "*** (Set CATALOG_HTTPS_PROXY to override https_proxy/ALL_PROXY for catalog only.)"
+    [ -n "$PROXY_TRACE_WAS_X" ] && set -x
     return 0
   fi
   # From Red Hat PAC: dnsDomainIs(host, "catalog.stage.redhat.com") → squid.corp.redhat.com:3128
@@ -784,9 +847,10 @@ ensureCatalogProxy()
   export HTTPS_PROXY="$CATALOG_PROXY"
   export http_proxy="$CATALOG_PROXY"
   export HTTP_PROXY="$CATALOG_PROXY"
-  echo "*** Catalog proxy: $CATALOG_PROXY"
+  echo "*** Catalog proxy: $(sanitizeProxyForLog "$CATALOG_PROXY")"
   echo "*** (PAC file routes catalog.stage.redhat.com here; curl cannot use proxy.pac.)"
   echo "*** Override with CATALOG_HTTPS_PROXY (wins over https_proxy) if needed."
+  [ -n "$PROXY_TRACE_WAS_X" ] && set -x
 }
 
 # Stage catalog is often VPN/corp-network only ("Preprod Lockdown").
@@ -834,7 +898,8 @@ preflightCatalogUrls()
   if [ "$STAGE_CODE" = "403" ] || [ "$STAGE_CODE" = "000" ]; then
     echo ""
     echo "*** Stage catalog probe failed: ${STAGE_PROBE} → HTTP ${STAGE_CODE}"
-    echo "*** Command: curl -sS -L -o /dev/null -w '%{http_code}\\n' --max-time 20 -x '${https_proxy:-${HTTPS_PROXY:-http://squid.corp.redhat.com:3128}}' '${STAGE_PROBE}'"
+    echo "*** Retry with VPN/corp network; curl uses https_proxy from the environment (credentials omitted from this log)."
+    echo "*** Example: curl -sS -L -o /dev/null -w '%{http_code}\\n' --max-time 20 '${STAGE_PROBE}'"
     if [ "$STAGE_CODE" = "403" ]; then
       echo "*** Direct access returns Preprod Lockdown; need corp squid (see ensureCatalogProxy)."
       echo "*** PAC: https://nexus.corp.redhat.com/repository/endpointsystems-raw-releases/proxy.pac/proxy.pac"
@@ -927,7 +992,10 @@ showCveSummary()
   cd "$OPERATOR_DIR"
 
   echo "\n*** CVEs currently in ${RELEASE_YAML}:"
-  KEYS=`yq eval -r '.spec.data.releaseNotes.cves[].key // empty' "$RELEASE_YAML" 2>/dev/null` || KEYS=
+  KEYS=`yq eval -r '.spec.data.releaseNotes.cves[].key // ""' "$RELEASE_YAML"` || {
+    echo "*** yq failed reading CVE keys from $RELEASE_YAML"
+    exit 1
+  }
   if [ -z "$KEYS" ]; then
     echo "    (none)"
   else
@@ -1088,7 +1156,11 @@ seedJiraKeysFromYaml()
     return 0
   fi
   cd "$OPERATOR_DIR"
-  JIRA_KEYS=`yq eval -r '.spec.data.releaseNotes.issues.fixed[].id // empty' "$RELEASE_YAML" 2>/dev/null | tr '\n' ' '`
+  JIRA_KEYS=`yq eval -r '.spec.data.releaseNotes.issues.fixed[].id // ""' "$RELEASE_YAML"` || {
+    echo "*** yq failed reading issues.fixed from $RELEASE_YAML"
+    exit 1
+  }
+  JIRA_KEYS=`printf '%s\n' "$JIRA_KEYS" | tr '\n' ' '`
   JIRA_KEYS=`echo $JIRA_KEYS`
 }
 
@@ -1111,6 +1183,7 @@ fetchCvesFromJira()
   if [ -z "$JIRA_KEYS" ]; then
     return 0
   fi
+  requireJiraHttps
   disableJiraTracing
   if ! resolveJiraAuth; then
     restoreJiraTracing
@@ -1121,7 +1194,7 @@ fetchCvesFromJira()
   echo "\n*** Reading CVE IDs and packages from Jira..."
   for KEY in $JIRA_KEYS
   do
-    ISSUE_JSON=`curl -fsSL -u "${JIRA_USER}:${JIRA_TOKEN}" \
+    ISSUE_JSON=`jiraCurl -fsSL -u "${JIRA_USER}:${JIRA_TOKEN}" \
       "${JIRA_BASE_URL}/rest/api/3/issue/${KEY}?fields=summary,labels,customfield_10667,customfield_10632" 2>/dev/null` || ISSUE_JSON=
 
     if [ -z "$ISSUE_JSON" ]; then
@@ -1129,7 +1202,7 @@ fetchCvesFromJira()
       continue
     fi
 
-    ENTRY=`echo "$ISSUE_JSON" | jq -c '
+    ENTRY=`printf '%s\n' "$ISSUE_JSON" | jq -c '
       def cve_id:
         (.fields.customfield_10667 // empty)
         | if . == "" or . == null then empty else . end;
@@ -1163,9 +1236,9 @@ fetchCvesFromJira()
       continue
     fi
 
-    echo "$ENTRY" | jq -c '.[]' | while read -r ONE; do
-      CVE=`echo "$ONE" | jq -r .key`
-      PKG=`echo "$ONE" | jq -r '.packages[0] // empty'`
+    printf '%s\n' "$ENTRY" | jq -c '.[]' | while read -r ONE; do
+      CVE=`printf '%s\n' "$ONE" | jq -r .key`
+      PKG=`printf '%s\n' "$ONE" | jq -r '.packages[0] // empty'`
       if [ -n "$PKG" ]; then
         echo "*** $KEY → $CVE (package: $PKG)"
       else
@@ -1215,7 +1288,7 @@ PY
 
   echo ""
   echo "*** CVEs from Jira not in the YAML yet:"
-  echo "$MISSING_JSON" | jq -r '.[] | "    \(.key)  packages: \((.packages // []) | join(", ") | if . == "" then "(none)" else . end)"'
+  printf '%s\n' "$MISSING_JSON" | jq -r '.[] | "    \(.key)  packages: \((.packages // []) | join(", ") | if . == "" then "(none)" else . end)"'
   printf "Add these to the Release YAML? [Y/n]: "
   read YN || true
   case "$YN" in
@@ -1224,12 +1297,45 @@ PY
       ;;
   esac
 
-  if [ -n "$DRY_RUN" ]; then
-    echo "*** Dry run: would merge Jira CVEs: $MISSING_JSON"
+  # Always merge into the temp checkout so dry-run RHSA validation sees accepted CVEs.
+  mergeManualCves "$MISSING_JSON"
+}
+
+# Optional direct CVE IDs/URLs when catalog and Jira missed a fix (plan: manual adds).
+promptDirectCves()
+{
+  if [ "$ADVISORY_TYPE" != "RHSA" ]; then
+    return 0
+  fi
+  echo ""
+  echo "*** Add any CVE IDs not captured by catalog or Jira? (optional)"
+  echo "*** Example: CVE-2024-1234 https://access.redhat.com/security/cve/CVE-2024-5678"
+  printf "CVEs (blank to skip): "
+  read CVE_LINE || true
+  if [ -z "$CVE_LINE" ]; then
     return 0
   fi
 
-  mergeManualCves "$MISSING_JSON"
+  ENTRIES_JSON=`CVE_LINE="$CVE_LINE" python3 - <<'PY'
+import json, os, re
+text = os.environ.get("CVE_LINE", "")
+ids = re.findall(r"CVE-\d{4}-\d{4,}", text, flags=re.I)
+seen = set()
+out = []
+for raw in ids:
+    key = raw.upper()
+    if key in seen:
+        continue
+    seen.add(key)
+    out.append({"key": key, "packages": []})
+print(json.dumps(out))
+PY
+`
+  if [ -z "$ENTRIES_JSON" ] || [ "$ENTRIES_JSON" = "[]" ]; then
+    echo "*** No CVE-YYYY-NNNN IDs found in input"
+    return 0
+  fi
+  mergeManualCves "$ENTRIES_JSON"
 }
 
 createCommitMessage()
@@ -1402,6 +1508,52 @@ setReleaseNameInYaml()
   echo "*** Release metadata.name: $RELEASE_NAME"
 }
 
+# Require active oc server to match KONFLUX_API before Release create.
+ensureKonfluxServer()
+{
+  if ! oc whoami >/dev/null 2>&1; then
+    echo ""
+    echo "*** Not logged in to oc. Run:"
+    echo "    oc login --web $KONFLUX_API"
+    printf "Open login now? [Y/n]: "
+    read YN || true
+    case "$YN" in
+      [Nn]*)
+        echo "*** Skipping oc create (login required)"
+        return 1
+        ;;
+      *)
+        oc login --web "$KONFLUX_API"
+        ;;
+    esac
+  fi
+
+  ACTIVE_SERVER=`oc whoami --show-server 2>/dev/null` || ACTIVE_SERVER=
+  if [ "$ACTIVE_SERVER" = "$KONFLUX_API" ]; then
+    return 0
+  fi
+
+  echo ""
+  echo "*** Active oc server does not match Konflux API."
+  echo "*** Active:   ${ACTIVE_SERVER:-unknown}"
+  echo "*** Expected: $KONFLUX_API"
+  printf "Log in to the expected Konflux API now? [Y/n]: "
+  read YN || true
+  case "$YN" in
+    [Nn]*)
+      echo "*** Skipping oc create (wrong cluster)"
+      return 1
+      ;;
+  esac
+  oc login --web "$KONFLUX_API"
+  ACTIVE_SERVER=`oc whoami --show-server 2>/dev/null` || ACTIVE_SERVER=
+  if [ "$ACTIVE_SERVER" != "$KONFLUX_API" ]; then
+    echo "*** Still on ${ACTIVE_SERVER:-unknown}; refusing oc create."
+    return 1
+  fi
+  return 0
+}
+
 # Konflux step 4: oc create (not apply) — Release spec cannot be updated.
 # Retries use a new metadata.name (...-prod-2, ...-prod-3, ...).
 applyReleaseOc()
@@ -1414,7 +1566,10 @@ applyReleaseOc()
   fi
 
   if [ -z "$RELEASE_NAME" ]; then
-    RELEASE_NAME=`yq eval -r '.metadata.name // empty' "$RELEASE_YAML"` || RELEASE_NAME=
+    RELEASE_NAME=`yq eval -r '.metadata.name // ""' "$RELEASE_YAML"` || {
+      echo "*** yq failed reading metadata.name from $RELEASE_YAML"
+      exit 1
+    }
   fi
   if [ -z "$RELEASE_NAME" ]; then
     RELEASE_NAME="${SNAPSHOT}-prod-1"
@@ -1430,22 +1585,7 @@ applyReleaseOc()
   echo "*** Release: $RELEASE_NAME"
   echo "*** File: $RELEASE_YAML"
 
-  if ! oc whoami >/dev/null 2>&1; then
-    echo ""
-    echo "*** Not logged in to oc. Run:"
-    echo "    oc login --web $KONFLUX_API"
-    printf "Open login now? [Y/n]: "
-    read YN || true
-    case "$YN" in
-      [Nn]*)
-        echo "*** Skipping oc create (login required)"
-        return 0
-        ;;
-      *)
-        oc login --web "$KONFLUX_API"
-        ;;
-    esac
-  fi
+  ensureKonfluxServer || return 0
 
   echo ""
   echo "*** Cluster:"
@@ -1539,7 +1679,11 @@ createOrUpdatePullRequest()
   fi
   createPullRequestBody
 
-  EXISTING_PR=`gh pr list --repo "$OPERATOR_UPSTREAM_REPO" --head "$HEAD_REF" --base "$MAIN_BRANCH" --json url --jq '.[0].url // empty' 2>/dev/null` || EXISTING_PR=
+  # gh pr list --head does not accept owner:branch; filter by fork owner after listing by branch.
+  EXISTING_PR=`gh pr list --repo "$OPERATOR_UPSTREAM_REPO" --head "$BRANCH" --base "$MAIN_BRANCH" \
+    --json url,headRepositoryOwner --jq \
+    ".[] | select(.headRepositoryOwner.login == \"$FORK_OWNER\") | .url" 2>/dev/null | head -1` || EXISTING_PR=
+  EXISTING_PR=`printf '%s' "$EXISTING_PR" | tr -d '\r'`
 
   if [ -n "$EXISTING_PR" ]; then
     echo "*** Updating existing pull request: $EXISTING_PR"
@@ -1621,7 +1765,10 @@ runPrepare()
 
   if [ "$REUSE_YAML" = true ]; then
     echo "*** Skipping skeleton/CVE prompts (reusing existing YAML)"
-    ADVISORY_TYPE=`yq eval -r '.spec.data.releaseNotes.type // empty' "$OPERATOR_DIR/$RELEASE_YAML" 2>/dev/null` || ADVISORY_TYPE=
+    ADVISORY_TYPE=`yq eval -r '.spec.data.releaseNotes.type // ""' "$OPERATOR_DIR/$RELEASE_YAML"` || {
+      echo "*** yq failed reading releaseNotes.type from $RELEASE_YAML"
+      exit 1
+    }
   else
     # Start as RHSA so the catalog updater has a cves section to fill.
     ADVISORY_TYPE=RHSA
@@ -1641,6 +1788,7 @@ runPrepare()
 
     if [ "$ADVISORY_TYPE" = "RHSA" ]; then
       promptJiraCves
+      promptDirectCves
       validateRhsaCves
     else
       stepBanner "${ADVISORY_TYPE}: cves section omitted"
@@ -1648,7 +1796,11 @@ runPrepare()
   fi
 
   if [ -n "$DRY_RUN" ]; then
-    KEEP_YAML="/tmp/${SCRIPT}-dry-run-${SNAPSHOT}.yaml"
+    KEEP_DIR=`mktemp -d "${TMPDIR:-/tmp}/${SCRIPT}-dry-run.XXXXXX"` || {
+      echo "*** mktemp failed; cannot retain dry-run YAML"
+      exit 1
+    }
+    KEEP_YAML="$KEEP_DIR/$(basename "$RELEASE_YAML")"
     cp "$OPERATOR_DIR/$RELEASE_YAML" "$KEEP_YAML"
     echo "\n*** Dry run complete. YAML retained at: $KEEP_YAML"
     echo "*** (Temp checkout is removed on exit; inspect the retained copy.)"
@@ -1692,7 +1844,10 @@ runApplyOnly()
     esac
   done
 
-  trap cleanup SIGINT SIGTERM EXIT
+  # Portable signal names (dash rejects SIGINT/SIGTERM). INT/TERM exit so EXIT cleanup runs once.
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap cleanup EXIT
 
   echo "\n*** Releasing $COMPONENT via $OPERATOR...\n"
 
