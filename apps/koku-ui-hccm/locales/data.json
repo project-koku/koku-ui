@@ -2329,13 +2329,13 @@
     "currencyDisableErrorDesc": [
       {
         "type": 0,
-        "value": "Failed to disable exchange rate"
+        "value": "Failed to disable currency"
       }
     ],
     "currencyDisableErrorTitle": [
       {
         "type": 0,
-        "value": "Unable to disable exchange rate"
+        "value": "Unable to disable currency"
       }
     ],
     "currencyEditErrorDesc": [
@@ -2353,13 +2353,13 @@
     "currencyEnableErrorDesc": [
       {
         "type": 0,
-        "value": "Failed to enable exchange rate"
+        "value": "Failed to enable currency"
       }
     ],
     "currencyEnableErrorTitle": [
       {
         "type": 0,
-        "value": "Unable to enable exchange rate"
+        "value": "Unable to enable currency"
       }
     ],
     "currencyOptions": [
@@ -18063,7 +18063,7 @@
             "value": [
               {
                 "type": 0,
-                "value": "Exchange rate disabled"
+                "value": "Currency disabled"
               }
             ]
           },
@@ -18079,7 +18079,7 @@
             "value": [
               {
                 "type": 0,
-                "value": "Exchange rate enabled"
+                "value": "Currency enabled"
               }
             ]
           },

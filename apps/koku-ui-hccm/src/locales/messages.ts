@@ -1164,13 +1164,13 @@ const messages = defineMessages({
     id: 'currencyDesc',
   },
   currencyDisableErrorDesc: {
-    defaultMessage: 'Failed to disable exchange rate',
-    description: 'Failed to disable exchange rate',
+    defaultMessage: 'Failed to disable currency',
+    description: 'Failed to disable currency',
     id: 'currencyDisableErrorDesc',
   },
   currencyDisableErrorTitle: {
-    defaultMessage: 'Unable to disable exchange rate',
-    description: 'Unable to disable exchange rate',
+    defaultMessage: 'Unable to disable currency',
+    description: 'Unable to disable currency',
     id: 'currencyDisableErrorTitle',
   },
   currencyEditErrorDesc: {
@@ -1184,13 +1184,13 @@ const messages = defineMessages({
     id: 'currencyEditErrorTitle',
   },
   currencyEnableErrorDesc: {
-    defaultMessage: 'Failed to enable exchange rate',
-    description: 'Failed to enable exchange rate',
+    defaultMessage: 'Failed to enable currency',
+    description: 'Failed to enable currency',
     id: 'currencyEnableErrorDesc',
   },
   currencyEnableErrorTitle: {
-    defaultMessage: 'Unable to enable exchange rate',
-    description: 'Unable to enable exchange rate',
+    defaultMessage: 'Unable to enable currency',
+    description: 'Unable to enable currency',
     id: 'currencyEnableErrorTitle',
   },
   // See https://www.localeplanet.com/icu/currency.html
@@ -4336,11 +4336,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'add {Exchange rate added} ' +
       'delete {Exchange rate removed} ' +
-      'disable {Exchange rate disabled} ' +
+      'disable {Currency disabled} ' +
       'edit {Exchange rate updated} ' +
-      'enable {Exchange rate enabled} ' +
+      'enable {Currency enabled} ' +
       'other {}}',
-    description: 'Exchange rate added, edited, or removed',
+    description: 'Currency enabled or disabled; exchange rate added, edited, or removed',
     id: 'settingsSuccessCurrency',
   },
   settingsSuccessDesc: {
