@@ -61,7 +61,8 @@ describe('CostDetails', () => {
   it('requests the tree of the selected project and month', () => {
     renderCostDetails();
     const queryString = mockFetchReport.mock.calls[0][2] as string;
-    expect(decodeURIComponent(queryString)).toContain('filter[project]=London');
+    // Exact: "openshift" must not match "openshift-gpu-demo" too
+    expect(decodeURIComponent(queryString)).toContain('filter[exact:project]=London');
     expect(decodeURIComponent(queryString)).toContain('filter[time_scope_value]=-2');
     expect(queryString).toContain('view=tree');
   });

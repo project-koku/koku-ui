@@ -96,7 +96,7 @@ const useMapToProps = ({
       resolution: 'monthly',
       time_scope_units: 'month',
       time_scope_value: timeScopeValue ?? -1,
-      ...(groupBy && groupByValue && groupByValue !== '*' && { [groupBy]: groupByValue }),
+      ...(groupBy && groupByValue && groupByValue !== '*' && { [`exact:${groupBy}`]: groupByValue }),
     },
     view: 'tree',
   };
