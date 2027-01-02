@@ -66,6 +66,18 @@ describe('CostDetails', () => {
     expect(queryString).toContain('view=tree');
   });
 
+  it('requests the costs in the selected currency, again when it changes', () => {
+    const { rerender } = renderCostDetails({ currency: 'USD' });
+    expect(mockFetchReport.mock.calls[0][2]).toContain('currency=USD');
+    rerender(
+      <IntlProvider locale="en">
+        <CostDetails currency="EUR" groupBy="project" groupByValue="London" timeScopeValue={-2} />
+      </IntlProvider>
+    );
+    expect(mockFetchReport).toHaveBeenCalledTimes(2);
+    expect(mockFetchReport.mock.calls[1][2]).toContain('currency=EUR');
+  });
+
   it('shows the whole tree when costs are distributed', () => {
     renderCostDetails({ costDistribution: 'distributed' });
     expect(screen.getByTestId('cost-details-table')).toHaveTextContent('project,overhead');

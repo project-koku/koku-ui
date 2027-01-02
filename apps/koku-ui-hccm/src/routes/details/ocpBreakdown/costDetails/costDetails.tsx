@@ -28,6 +28,7 @@ interface CostDetailsOwnProps {
 }
 
 export interface CostDetailsMapProps {
+  currency?: string;
   groupBy?: string;
   groupByValue?: string | number;
   timeScopeValue?: number;
@@ -53,7 +54,12 @@ const CostDetails: React.FC<CostDetailsProps> = ({
   timeScopeValue,
 }) => {
   const intl = useIntl();
-  const { report, reportError, reportFetchStatus } = useMapToProps({ groupBy, groupByValue, timeScopeValue });
+  const { report, reportError, reportFetchStatus } = useMapToProps({
+    currency,
+    groupBy,
+    groupByValue,
+    timeScopeValue,
+  });
 
   const tree: CostBreakdownNode = report?.data?.[0]?.tree;
   const hasNoData = !tree?.path;
@@ -76,10 +82,16 @@ const CostDetails: React.FC<CostDetailsProps> = ({
   return <CostDetailsTable currency={currency} tree={isDistributed ? merged : withoutOverhead(merged)} />;
 };
 
-const useMapToProps = ({ groupBy, groupByValue, timeScopeValue }: CostDetailsMapProps): CostDetailsStateProps => {
+const useMapToProps = ({
+  currency,
+  groupBy,
+  groupByValue,
+  timeScopeValue,
+}: CostDetailsMapProps): CostDetailsStateProps => {
   const dispatch: ThunkDispatch<RootState, any, AnyAction> = useDispatch();
 
   const reportQuery = {
+    ...(currency && { currency }),
     filter: {
       resolution: 'monthly',
       time_scope_units: 'month',
